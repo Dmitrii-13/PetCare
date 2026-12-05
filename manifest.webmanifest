@@ -1,0 +1,17 @@
+{
+  "name": "LATORA — забота о питомце",
+  "short_name": "LATORA",
+  "description": "План ухода, история к визиту, симптомы и поездки с питомцем",
+  "lang": "ru",
+  "start_url": "./index.html#today",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f3ea",
+  "theme_color": "#1f3d33",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f3d33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LATORA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>LATORA · веб-прототип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: спокойный, бытовой, без тревоги — дневник заботы о питомце
+   IDEA: домашняя записная книжка владельца, которая сама помнит сроки и собирает историю для врача
+   PICTURE: само приложение — сайдбар, список дел, календарь, сводка к визиту
+   COLOUR and TYPE: как в презентациях LATORA — кремовая бумага, тёмно-зелёные заголовки Playfair Display, золотые цифры; текст Golos Text
+   LAYOUT: шапка, слева меню, справа рабочая область; на узком экране меню уходит в горизонтальную ленту */
+:root{color-scheme:light dark;
+--bg:light-dark(#ece3d4,#111814);--panel:light-dark(#f8f3ea,#18211c);--ink:light-dark(#2a2722,#ebe5d8);--hd:light-dark(#1f3d33,#e9e2d2);--mut:light-dark(#6c675e,#a8a294);--sub:light-dark(#557767,#94b8a7);
+--line:light-dark(#e2d5c0,#2c372f);--soft:light-dark(#f1e8da,#1f2a24);--g:light-dark(#1f3d33,#8cc2aa);--gi:light-dark(#f8f3ea,#0f1813);--g2:light-dark(#e1e8de,#203029);
+--late:light-dark(#a0441f,#f0a77a);--late2:light-dark(#f6ddcf,#3a2417);--soon:light-dark(#efe6d7,#262f29);--plus:light-dark(#9a6a33,#e0b077);--plus2:light-dark(#f4e5cd,#33281a);
+--serif:"Playfair Display",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.shell{max-width:1240px;margin:16px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:calc(100vh - 32px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
+.logo{font-weight:400;letter-spacing:.26em;font-size:22px;color:var(--hd)}
+.hr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.who{color:var(--mut);font-size:15px}
+.pill{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut);min-height:32px}
+.pill.tr{border-color:var(--plus);color:var(--plus);background:var(--plus2);font-weight:600}
+.pill.pl{border-color:var(--g);color:var(--g);font-weight:600}
+.body{display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
+aside button{border:0;background:none;text-align:left;padding:11px 14px;border-radius:8px;font-size:16px;display:flex;align-items:center;gap:8px;min-height:44px}
+aside button:hover{background:var(--soft)}
+aside button.on{background:var(--g);color:var(--gi)}
+aside button .tg{margin-left:auto}
+aside .note{margin-top:auto;padding:14px;font-size:13px;color:var(--mut)}
+main{padding:28px clamp(16px,3vw,40px) 48px;overflow:auto}
+h1{font-family:var(--serif);font-size:42px;line-height:1.08;margin:0 0 6px;font-weight:700;color:var(--hd);text-wrap:balance}
+.sub{color:var(--sub);margin:0 0 20px;font-size:17px}
+h2 .mini,h2 .btn,h2 .tag{font-family:"Golos Text",system-ui,sans-serif;font-weight:500}
+a{color:var(--g)}
+.rule{border:0;border-top:1px solid var(--line);margin:0 0 18px}
+.stats{display:flex;gap:0;margin:4px 0 22px;flex-wrap:wrap}.stat{padding:0 28px 0 0;margin-right:28px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat b{display:block;font-family:var(--serif);font-size:44px;line-height:1;color:var(--plus);font-weight:700}.stat span{font-size:14px;color:var(--mut)}
+.urg{border-radius:14px;padding:20px 22px;margin:6px 0 14px;border:1px solid var(--line)}.urg h3{font-family:var(--serif);font-size:28px;margin:0 0 6px;color:var(--hd)}.urg.u3{background:var(--late2);border-color:var(--late)}.urg.u3 h3{color:var(--late)}.urg.u2{background:var(--plus2);border-color:var(--plus)}.urg.u1{background:var(--g2);border-color:var(--g)}
+.ice{border:1.5px solid var(--plus);border-radius:14px;padding:16px 18px;background:var(--plus2)}
+.chip.warn.on{background:var(--late);border-color:var(--late);color:#fff}
+h2{font-family:var(--serif);font-size:24px;margin:28px 0 8px;display:flex;align-items:center;gap:10px;font-weight:700;color:var(--hd)}
+h2 .r,.r{margin-left:auto}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.row .t{flex:1}.row .t b{display:block;font-weight:600;line-height:1.3}.row .t small{color:var(--mut);font-size:14px}
+.tick{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:transparent;font-weight:800;display:grid;place-items:center}
+.tick:hover{border-color:var(--g);color:var(--g)}
+.tick.on{background:var(--g);border-color:var(--g);color:var(--gi)}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soon);color:var(--mut);white-space:nowrap}
+.tag.today{background:var(--g2);color:var(--g)}.tag.late{background:var(--late2);color:var(--late)}.tag.plus{background:var(--plus2);color:var(--plus)}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;background:var(--g);color:var(--gi);min-height:44px;white-space:nowrap}
+.btn.o{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.y{background:var(--plus);color:light-dark(#fff,#1c1406)}
+.btn.w{width:100%}
+.mini{border:0;background:none;color:var(--mut);padding:8px;min-height:40px;font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;min-height:40px}
+.chip.on{background:var(--g);border-color:var(--g);color:var(--gi)}
+.empty{color:var(--mut);padding:18px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--panel)}
+.cta{display:flex;gap:14px;align-items:center;border:1px solid var(--plus);background:var(--plus2);border-radius:12px;padding:16px;width:100%;text-align:left;margin-bottom:12px}
+.cta b{display:block;font-family:var(--serif);font-size:20px;color:var(--hd)}.cta small{color:var(--mut)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0}.kv dt{color:var(--mut)}.kv dd{margin:0}
+.pethead{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.ava{width:96px;height:96px;border-radius:18px;overflow:hidden;flex:none;background:var(--soft)}
+.ava img,.ava svg{width:100%;height:100%;object-fit:cover;display:block}
+.pethead h3{font-family:var(--serif);font-size:40px;margin:0;line-height:1;color:var(--hd)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .h{font-size:13px;color:var(--mut);padding:0 6px}
+.day{border:1px solid var(--line);border-radius:8px;min-height:96px;padding:6px 8px;font-size:13px;display:flex;flex-direction:column;gap:3px}
+.day .n{font-size:17px}
+.day.out{opacity:.35}.day.now{border-color:var(--g);background:var(--g2)}
+.ev{border-radius:5px;padding:1px 6px;background:var(--soon);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev.late{background:var(--late2);color:var(--late)}.ev.vac{background:var(--g2);color:var(--g)}
+.chat{display:flex;flex-direction:column;gap:12px;max-width:760px;margin:0 auto}
+.msg{padding:12px 16px;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:var(--g);color:var(--gi)}
+.msg.ai{align-self:flex-start;background:var(--soft);border:1px solid var(--line)}
+.ask{display:flex;gap:8px;max-width:760px;margin:16px auto 8px}
+.ask input{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel);font-size:16px;min-height:50px}
+.disc{max-width:760px;margin:0 auto;text-align:center;font-size:13px;color:var(--mut)}
+.hello{text-align:center;max-width:620px;margin:30px auto 10px}
+.hello h1{font-size:34px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto}
+pre.hist{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px;font:15px/1.55 "Golos Text",sans-serif;margin:0 0 12px}
+label.f{display:block;margin-bottom:12px;font-size:14px;font-weight:600}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:10px 12px;font-size:16px;font-weight:400;min-height:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.spark{width:100%;height:80px;display:block}
+.modbg{position:fixed;inset:0;background:rgba(15,18,14,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modbg.on{display:flex}
+.modal{background:var(--panel);border-radius:14px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px 24px}
+.modal h3{margin:0 0 14px;font-family:var(--serif);font-size:26px;color:var(--hd);display:flex;align-items:center}.modal h3 .mini{margin-left:auto}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.plan{border:1.5px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;display:block;font-size:14px}
+.plan:has(input:checked){border-color:var(--plus);background:var(--plus2)}
+.plan input{margin:0 6px 0 0}.plan b{font-size:20px;display:block;margin-top:4px}
+.plan ul{padding-left:18px;margin:8px 0 0}
+.welcome{max-width:560px;margin:8vh auto;text-align:center}
+.welcome h1{font-size:52px;margin-bottom:12px}
+.welcome .logo{display:block;margin-bottom:28px;font-size:30px}
+.welcome .btn{margin:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30}
+.toast.on{opacity:1}
+.tbtn{position:fixed;right:18px;bottom:18px;z-index:15;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 16px;font-size:14px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);min-height:44px}
+.tpanel{position:fixed;right:18px;bottom:72px;width:min(380px,calc(100vw - 36px));max-height:calc(100vh - 110px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;z-index:16;display:none;box-shadow:0 20px 40px -20px rgba(0,0,0,.45);font-size:14px}
+.tpanel.on{display:block}
+.tpanel h4{margin:0 0 8px;font-size:16px}
+.tl{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.tl span:last-child{margin-left:auto;color:var(--mut);white-space:nowrap}
+.ok{color:var(--g);font-weight:700}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.shell{margin:0;border-radius:0;border:0;min-height:100vh}.body{grid-template-columns:minmax(0,1fr)}
+ aside{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}aside button{white-space:nowrap;flex:none}aside .note{display:none}
+ header{padding:12px 16px}.day{min-height:64px;padding:4px}.day .ev{display:none}.day.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}.two,.plans{grid-template-columns:1fr}}
+.tabbar{display:none}
+.inst{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--g);background:var(--g2);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.inst b{display:block;font-family:var(--serif);font-size:19px;color:var(--hd)}.inst .t{flex:1}
+.more button.mi{display:flex;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:14px 4px;font-size:17px;text-align:left;min-height:52px;align-items:center;gap:10px}
+.more .mi .tag{margin-left:auto}
+@media(max-width:760px){
+ body{background:var(--panel)}
+ .shell{margin:0;border:0;border-radius:0;min-height:100vh;min-height:100dvh}
+ header{padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;background:var(--panel);z-index:11}
+ .logo{font-size:18px}.who{display:none}.pill{font-size:12px;padding:3px 10px;min-height:30px}
+ aside{display:none!important}
+ main{padding:18px 16px calc(96px + env(safe-area-inset-bottom))}
+ h1{font-size:31px}.sub{font-size:15px}h2{font-size:21px}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.stats .stat:nth-child(n+4){display:none}.stat{padding:0 10px 0 0;margin-right:10px}.stat b{font-size:32px}.stat span{font-size:12px;line-height:1.25;display:block}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:14}
+ .tabbar button{border:0;background:none;display:grid;justify-items:center;gap:3px;font-size:11px;padding:8px 2px 6px;color:var(--mut);min-height:58px}
+ .tabbar button svg{width:24px;height:24px}
+ .tabbar button.on{color:var(--g);font-weight:600}
+ .modbg{align-items:flex-end;padding:0}.modal{border-radius:20px 20px 0 0;max-height:90vh;max-height:90dvh;padding:20px 18px calc(22px + env(safe-area-inset-bottom))}
+ .tbtn{display:none}.tpanel{right:8px;left:8px;width:auto;bottom:calc(70px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .row{gap:10px}.tick{width:38px;height:38px}
+ .ask{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--panel);padding:8px 0;margin:8px 0}
+ .msg{max-width:92%}
+ .pethead h3{font-size:32px}.ava{width:76px;height:76px}
+}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header><span class="logo">LATORA</span><div class="hr" id="hr"></div></header>
+ <div class="body"><aside id="nav"></aside><main id="main"></main></div>
+</div>
+<div class="modbg" id="modbg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<nav class="tabbar" id="tabbar" aria-label="Разделы"></nav>
+<button class="tbtn" id="tbtn">Сценарий теста</button>
+<div class="tpanel" id="tpanel"></div>
+
+<script>
+{
+const KEY='latora-web-v1',TKEY='latora-web-test-v1';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const TODAY=iso(new Date());
+const add=(d,n)=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+n);return iso(x)};
+const diff=(a,b)=>Math.round((new Date(a+'T12:00')-new Date(b+'T12:00'))/864e5);
+const fd=d=>new Date(d+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const fdy=d=>new Date(d+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+const now=()=>{const x=new Date();return String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m===1?a:m>1&&m<5?b:c};
+const age=b=>{if(!b)return'—';const m=Math.max(0,Math.floor(diff(TODAY,b)/30.44));const y=Math.floor(m/12);return y?y+' '+pl(y,'год','года','лет'):m+' мес.'};
+const REP={0:'однократно',1:'каждый день',2:'через день',7:'раз в неделю',14:'раз в 2 недели',30:'раз в месяц',90:'раз в 3 месяца',180:'раз в полгода',365:'раз в год'};
+const LOGT=['Симптом','Питание','Поведение','Визит','Уход','Другое'];
+const NAV=[['today','Сегодня'],['check','Что-то не так?'],['ai','ИИ-помощник'],['plan','План и календарь'],['journal','Журнал'],['history','История к визиту',1],['pets','Питомцы и ветпаспорт'],['trip','Поездка'],['family','Семья',1]];
+
+/* ---------- данные ---------- */
+function starter(pid,sp){const dog=sp==='dog';return[
+ {id:uid(),pet:pid,title:'Корм',note:'утренняя порция',time:'08:00',date:TODAY,repeat:1,kind:'feed'},
+ {id:uid(),pet:pid,title:'Корм',note:'вечерняя порция',time:'20:00',date:TODAY,repeat:1,kind:'feed'},
+ ...(dog?[{id:uid(),pet:pid,title:'Прогулка',time:'08:30',date:TODAY,repeat:1,kind:'walk'},{id:uid(),pet:pid,title:'Прогулка',time:'19:30',date:TODAY,repeat:1,kind:'walk'}]:[]),
+ {id:uid(),pet:pid,title:'Обработка от блох и клещей',date:TODAY,repeat:30},
+ {id:uid(),pet:pid,title:'Глистогонка',date:add(TODAY,7),repeat:90},
+ {id:uid(),pet:pid,title:dog?'Расчёсывание':'Стрижка когтей',date:add(TODAY,2),repeat:dog?2:14},
+ {id:uid(),pet:pid,title:'Ежегодная вакцинация',date:add(TODAY,30),repeat:365,vac:true}]}
+
+function demo(){
+ const r='rex',m='musya';
+ return{v:1,plan:'trial',until:add(TODAY,3),actor:'m1',
+ members:[{id:'m1',name:'Анна',role:'Владелец'},{id:'m2',name:'Сергей',role:'Член семьи'}],
+ pets:[
+  {id:r,name:'Рекс',sp:'dog',breed:'Лабрадор',sex:'Кобель',birth:'2022-03-14',chip:'643 1002 4410 1187',allergy:'',food:'Сухой корм для крупных пород, 280 г за кормление, 2 раза в день',
+   weights:[{d:add(TODAY,-120),v:27.4},{d:add(TODAY,-60),v:27.9},{d:add(TODAY,-7),v:28}],
+   vacs:[{id:uid(),name:'Комплексная (чума, парвовирус, аденовирус, парагрипп, лептоспироз)',d:add(TODAY,-265),next:add(TODAY,100)},{id:uid(),name:'Бешенство',d:add(TODAY,-265),next:add(TODAY,100)}],
+   docs:[{id:uid(),name:'Ветпаспорт, страницы 1–6.pdf',d:add(TODAY,-265)}]},
+  {id:m,name:'Муся',sp:'cat',breed:'Британская короткошёрстная',sex:'Кошка, стерилизована',birth:'2024-03-14',chip:'643 0981 0012 4471',allergy:'Курица',food:'Влажный корм без курицы: пауч утром, 25 г сухого вечером',
+   weights:[{d:add(TODAY,-90),v:4.0},{d:add(TODAY,-30),v:4.1},{d:add(TODAY,-6),v:4.2}],
+   vacs:[{id:uid(),name:'Комплексная (панлейкопения, калицивироз, ринотрахеит)',d:add(TODAY,-263),next:add(TODAY,102)},{id:uid(),name:'Бешенство',d:add(TODAY,-263),next:add(TODAY,102)}],
+   docs:[{id:uid(),name:'Ветпаспорт, страницы 1–4.pdf',d:add(TODAY,-263)},{id:uid(),name:'Заключение, отит.jpg',d:add(TODAY,-4)}]}],
+ tasks:[
+  {id:uid(),pet:r,title:'Прогулка',time:'07:30',date:TODAY,repeat:1,kind:'walk'},
+  {id:uid(),pet:r,title:'Корм',note:'280 г сухого',time:'08:00',date:TODAY,repeat:1,kind:'feed'},
+  {id:uid(),pet:m,title:'Корм',note:'пауч без курицы',time:'08:30',date:TODAY,repeat:1,kind:'feed'},
+  {id:uid(),pet:m,title:'Корм',note:'25 г сухого',time:'19:30',date:TODAY,repeat:1,kind:'feed'},
+  {id:uid(),pet:r,title:'Прогулка',time:'19:30',date:TODAY,repeat:1,kind:'walk'},
+  {id:uid(),pet:r,title:'Корм',note:'280 г сухого',time:'20:00',date:TODAY,repeat:1,kind:'feed'},
+  {id:uid(),pet:r,title:'Обработка от блох и клещей',date:add(TODAY,-4),repeat:30},
+  {id:uid(),pet:r,title:'Расчёсывание',date:add(TODAY,1),repeat:2},
+  {id:uid(),pet:m,title:'Стрижка когтей',date:add(TODAY,2),repeat:14},
+  {id:uid(),pet:m,title:'Контрольный осмотр ушей',time:'18:00',date:add(TODAY,6),repeat:0,kind:'vet'},
+  {id:uid(),pet:m,title:'Обработка от блох',date:add(TODAY,9),repeat:30},
+  {id:uid(),pet:r,title:'Глистогонка',date:add(TODAY,24),repeat:90},
+  {id:uid(),pet:m,title:'Глистогонка',date:add(TODAY,40),repeat:90},
+  {id:uid(),pet:r,title:'Ежегодная вакцинация',date:add(TODAY,100),repeat:365,vac:true},
+  {id:uid(),pet:m,title:'Ежегодная вакцинация',date:add(TODAY,102),repeat:365,vac:true}],
+ log:[
+  {id:uid(),pet:r,d:add(TODAY,-10),time:'09:10',t:'Питание',text:'Перешли на корм для взрослых собак крупных пород',by:'m1'},
+  {id:uid(),pet:m,d:add(TODAY,-6),time:'21:40',t:'Симптом',text:'Часто чешет правое ухо, трясёт головой',by:'m1'},
+  {id:uid(),pet:m,d:add(TODAY,-5),time:'08:20',t:'Симптом',text:'В правом ухе тёмный налёт, неприятный запах',by:'m2'},
+  {id:uid(),pet:m,d:add(TODAY,-4),time:'17:30',t:'Визит',text:'Ветеринар: наружный отит. Капли в ухо 2 раза в день 7 дней, контроль через 10 дней',by:'m1'},
+  {id:uid(),pet:m,d:add(TODAY,-1),time:'20:15',t:'Поведение',text:'Чешется заметно реже, ест хорошо',by:'m2'}],
+ meds:[{id:uid(),pet:m,name:'Ушные капли',dose:'3 капли в правое ухо',times:['09:00','21:00'],start:add(TODAY,-3),days:7,
+  marks:{[add(TODAY,-3)+'|0']:'m1',[add(TODAY,-3)+'|1']:'m2',[add(TODAY,-2)+'|0']:'m1',[add(TODAY,-2)+'|1']:'m2',[add(TODAY,-1)+'|0']:'m1',[add(TODAY,-1)+'|1']:'m1'}}],
+ q:{musya:'Нужно ли продолжать капли, если зуд прошёл?'},chat:[],ai:{d:TODAY,n:0}}}
+
+let S=null,T=null,tab='today',petF='all',logF='Все',calView='list',calM=null,histPet=null,petSel=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+try{T=JSON.parse(localStorage.getItem(TKEY))}catch(e){}
+if(!T)T={start:Date.now(),ev:[],contacts:[],qs:[]};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Не хватает места в браузере для фото')}};
+const saveT=()=>{try{localStorage.setItem(TKEY,JSON.stringify(T))}catch(e){}};
+function track(n,meta){T.ev.push({n,ms:Date.now()-T.start,meta:meta||''});saveT();if(tp.classList.contains('on'))renderT()}
+const P=id=>S.pets.find(p=>p.id===id);
+const mem=id=>(S.members.find(m=>m.id===id)||{name:'—'}).name;
+const helper=()=>S&&(S.members.find(m=>m.id===S.actor)||{}).kind==='helper';
+const plus=()=>S&&(S.plan==='plus'||(S.plan==='trial'&&S.until>=TODAY));
+const byPet=a=>petF==='all'?a:a.filter(x=>x.pet===petF);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2200)}
+
+function avatar(p){
+ if(p.photo)return`<img src="${esc(p.photo)}" alt="">`;
+ return p.sp==='dog'
+ ?`<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#e9d9b8"/><ellipse cx="26" cy="44" rx="11" ry="21" fill="#b88a4a" transform="rotate(16 26 44)"/><ellipse cx="70" cy="44" rx="11" ry="21" fill="#b88a4a" transform="rotate(-16 70 44)"/><ellipse cx="48" cy="54" rx="23" ry="25" fill="#f4e6c8"/><circle cx="39" cy="49" r="3.4" fill="#2a241c"/><circle cx="57" cy="49" r="3.4" fill="#2a241c"/><ellipse cx="48" cy="62" rx="6" ry="4.4" fill="#2a241c"/></svg>`
+ :`<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#d5ddd8"/><path d="M22 46L26 16 43 31zM74 46L70 16 53 31z" fill="#8d959a"/><ellipse cx="48" cy="55" rx="27" ry="23" fill="#9aa3a8"/><ellipse cx="38" cy="51" rx="4" ry="5" fill="#d9a43a"/><ellipse cx="58" cy="51" rx="4" ry="5" fill="#d9a43a"/><path d="M45 61h6l-3 3z" fill="#5d4b4b"/></svg>`}
+
+/* ---------- шапка и меню ---------- */
+function frame(){
+ const left=S&&S.plan==='trial'?diff(S.until,TODAY):0;const hp=helper();
+ $('#hr').innerHTML=S?(hp?`<span class="who">${esc(mem(S.actor))} · режим помощника</span><button class="pill" data-act="helperout">Вернуться к ${esc(S.members[0].name)}</button>`:'')+(hp?'':`<span class="who">${esc(mem(S.actor))}</span>${
+  S.plan==='plus'?'<span class="pill pl">Плюс</span>':S.plan==='trial'&&left>=0?`<button class="pill tr" data-act="paywall">Пробный Плюс · ${left} ${pl(left,'день','дня','дней')}</button>`:'<button class="pill" data-act="paywall">Базовый · перейти на Плюс</button>'}`):'';
+ $('#nav').innerHTML=S?NAV.filter(([k])=>!hp||k==='today'||k==='journal').map(([k,t,p])=>`<button class="${k===tab?'on':''}" data-tab="${k}">${t}${p&&!plus()?'<span class="tg tag plus">Плюс</span>':''}</button>`).join('')+'<div class="note">Прототип для проверки гипотез. Данные хранятся только в этом браузере, оплата не подключена.</div>':'';
+}
+function petChips(withAll=true){return`<div class="bar">${withAll?`<button class="chip ${petF==='all'?'on':''}" data-pf="all">Все питомцы</button>`:''}${S.pets.map(p=>`<button class="chip ${petF===p.id?'on':''}" data-pf="${p.id}">${esc(p.name)}</button>`).join('')}</div>`}
+
+/* ---------- Сегодня ---------- */
+function dueTag(d){const n=diff(d,TODAY);return n<0?`<span class="tag late">просрочено ${-n} ${pl(-n,'день','дня','дней')}</span>`:n===0?'<span class="tag today">сегодня</span>':n===1?'<span class="tag">завтра</span>':`<span class="tag">${fd(d)}</span>`}
+function dosesToday(){const o=[];S.meds.forEach(m=>{const k=diff(TODAY,m.start);if(k>=0&&k<m.days)m.times.forEach((t,i)=>o.push({m,t,key:TODAY+'|'+i}))});return o}
+function vToday(){
+ const d=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ const due=byPet(S.tasks.filter(t=>t.date<=TODAY)).sort((a,b)=>(a.date<TODAY?0:1)-(b.date<TODAY?0:1)||(a.time||'99').localeCompare(b.time||'99'));
+ const ds=byPet(dosesToday().map(x=>({...x,pet:x.m.pet}))).sort((a,b)=>a.t.localeCompare(b.t));
+ const done=byPet(S.log.filter(l=>l.d===TODAY&&l.t==='Уход')).sort((a,b)=>b.time.localeCompare(a.time));
+ const soon=byPet(S.tasks.filter(t=>t.date>TODAY&&t.date<=add(TODAY,14)&&t.repeat!==1)).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
+ return`${instCard()}<h1>Сегодня</h1><p class="sub">${d[0].toUpperCase()+d.slice(1)}. Сначала просроченное, дальше — по времени.</p>${petChips()}
+ <div class="stats"><div class="stat"><b>${due.length+ds.filter(x=>!x.m.marks[x.key]).length}</b><span>дел осталось сегодня</span></div><div class="stat"><b>${due.filter(t=>t.date<TODAY).length}</b><span>просрочено</span></div><div class="stat"><b>${done.length}</b><span>уже сделано</span></div></div>
+ <div class="cols"><div>
+ ${due.map(t=>`<div class="row"><button class="tick" data-done="${t.id}" aria-label="Отметить: ${esc(t.title)}">✓</button><div class="t"><b>${esc(t.title)}${t.time?' · '+t.time:''}</b><small>${esc(P(t.pet).name)}${t.note?' · '+esc(t.note):''} · ${REP[t.repeat]||'каждые '+t.repeat+' дн.'}</small></div>${dueTag(t.date)}</div>`).join('')}
+ ${ds.map(x=>{const by=x.m.marks[x.key];return`<div class="row"><button class="tick ${by?'on':''}" data-dose="${x.m.id}|${x.key}" aria-label="Отметить приём">✓</button><div class="t"><b>${esc(x.m.name)} · ${x.t}</b><small>${esc(P(x.m.pet).name)} · ${esc(x.m.dose)}${by?' · дал(а) '+esc(mem(by)):''}</small></div><span class="tag ${by?'':'today'}">${by?'сделано':'курс лечения'}</span></div>`}).join('')}
+ ${due.length||ds.length?'':'<p class="empty">На сегодня всё сделано.</p>'}
+ ${done.length?`<h2>Уже сделано сегодня</h2>${done.map(l=>`<div class="row"><span class="tick on" aria-hidden="true">✓</span><div class="t"><b>${esc(l.text.replace('Выполнено: ',''))}</b><small>${esc(P(l.pet).name)} · ${esc(mem(l.by))} в ${l.time}</small></div></div>`).join('')}`:''}
+ </div><div>
+ ${helper()?'':`<button class="cta" data-tab="check"><div><b>Что-то не так?</b><small>Отметьте, что заметили, — подскажем, насколько срочно нужен врач</small></div></button>
+ <button class="cta" data-tab="history"><div><b>Собираетесь к ветеринару?</b><small>История к визиту соберётся из журнала, паспорта и лечения за минуту${plus()?'':' · Плюс'}</small></div></button>
+ `}<div class="bar"><button class="btn o" data-act="addlog">+ Наблюдение</button>${helper()?'':'<button class="btn o" data-act="addweight">+ Вес</button><button class="btn o" data-act="addtask">+ Дело</button>'}</div>
+ <h2>Скоро</h2>${soon.map(t=>`<div class="row"><div class="t"><b>${esc(t.title)}</b><small>${esc(P(t.pet).name)} · ${REP[t.repeat]||''}</small></div>${dueTag(t.date)}</div>`).join('')||'<p class="empty">В ближайшие две недели ничего.</p>'}
+ </div></div>`}
+
+/* ---------- ИИ-помощник ---------- */
+function presets(){const c=S.pets.find(p=>p.sp==='cat'),d=S.pets.find(p=>p.sp==='dog');return[
+ c&&['food',`${c.name}: чем кормить при аллергии?`,c.id],d&&['tick',`${d.name}: нужна ли обработка от клещей зимой?`,d.id],['vac','Когда следующие прививки?'],['visit','Что взять с собой к ветеринару?']].filter(Boolean)}
+function answer(k,id){
+ const p=P(id);
+ if(k==='food')return`${p.name} — аллергия: ${p.allergy||'не указана'}. Рацион в профиле: ${p.food||'не заполнен'}.\n\nПри выборе корма читайте состав целиком: курица часто скрывается за «мясом птицы», «птичьим жиром» или «гидролизатом белка птицы». Новый корм вводите постепенно, за 7–10 дней, и записывайте реакцию в журнал — это пригодится врачу.`;
+ if(k==='tick'){const t=S.tasks.find(x=>x.pet===id&&/клещ/i.test(x.title));const n=t?diff(t.date,TODAY):null;
+  return`Клещи активны при плюсовой температуре, а в оттепель встречаются и зимой, поэтому многие ветеринары советуют защиту круглый год — интервал зависит от препарата, смотрите инструкцию.\n\n${t?`${p.name}: обработка в плане стоит ${REP[t.repeat]}. ${n<0?`Она просрочена на ${-n} ${pl(-n,'день','дня','дней')} — отметьте её на странице «Сегодня», когда сделаете.`:'Следующая — '+fd(t.date)+'.'}`:'В плане обработки пока нет — добавьте её на странице «План и календарь».'}`}
+ if(k==='vac')return S.pets.map(p=>`${p.name}: ${p.vacs.length?p.vacs.map(v=>`${v.name.split(' (')[0].toLowerCase()} — до ${fdy(v.next)}`).join(', '):'прививки не внесены'}`).join('\n')+'\n\nЗа неделю до срока придёт напоминание. Глистогонку обычно делают за 10–14 дней до прививки — уточните у врача.';
+ if(k==='visit')return`Возьмите ветпаспорт, список того, что даёте сейчас (${S.meds.map(m=>m.name.toLowerCase()).join(', ')||'лекарств нет'}), и историю к визиту — я соберу её из журнала. Если были рвота или изменения стула, сфотографируйте: врачу это поможет.`;
+}
+function vAi(){
+ return`${S.chat.length?'':`<div class="hello"><h1>Я — помощник по уходу за питомцами</h1><p class="sub">Отвечаю с учётом профилей ваших питомцев: породы, возраста, аллергий и плана ухода.</p></div>`}
+ <div class="chat">${S.chat.map(m=>`<div class="msg ${m.w}">${esc(m.text)}${m.go?`<div style="margin-top:10px"><button class="btn" data-tab="${m.go}">${esc(m.gl||'Открыть историю к визиту')}</button></div>`:''}</div>`).join('')}</div>
+ <form class="ask" id="askf"><input id="askq" placeholder="Задайте ваш вопрос" autocomplete="off" maxlength="300"><button class="btn">Спросить</button></form>
+ <div class="presets">${presets().map(([k,t,id])=>`<button class="chip" data-pre="${k}|${id||''}">${esc(t)}</button>`).join('')}</div>
+ <p class="disc">Ответы носят справочный характер и не заменяют осмотр ветеринара. При тревожных симптомах обращайтесь в клинику.${plus()?'':` Базовый тариф: ${Math.max(0,3-aiN())} из 3 вопросов на сегодня.`}</p>`}
+const aiN=()=>S.ai&&S.ai.d===TODAY?S.ai.n:0;
+function ask(text,k,id){
+ if(!plus()&&aiN()>=3){paywall('В базовом тарифе — 3 вопроса в день. В Плюсе без ограничений.');return}
+ S.ai={d:TODAY,n:aiN()+1};
+ S.chat.push({w:'me',text});
+ if(k){S.chat.push({w:'ai',text:answer(k,id),go:k==='visit'?'history':null});track('ai','готовый: '+text)}
+ else if(productCheck(text)){const r=productCheck(text);S.chat.push({w:'ai',text:r.t,go:r.go,gl:r.gl});track('ai','продукт: '+text)}
+ else{S.chat.push({w:'ai',text:'Хороший вопрос. Чтобы ответить точно, я передал его ветеринарному консультанту — ответ появится здесь в течение 15 минут. Пока можно посмотреть готовые темы ниже.'});T.qs.push(text);track('ai','свой: '+text)}
+ save();render();const mn=$('#main');mn.scrollTop=mn.scrollHeight}
+
+
+/* ---------- проверка продуктов ---------- */
+const DANGER=[[/шоколад|какао/,'Шоколад и какао опасны: теобромин токсичен для собак и кошек.'],[/виноград|изюм/,'Виноград и изюм могут вызвать острое поражение почек у собак, даже в небольшом количестве.'],[/(^|[^а-я])лук|чеснок/,'Лук и чеснок в любом виде разрушают эритроциты у кошек и собак.'],[/ксилит|жвачк/,'Ксилит (жвачка, сладости без сахара) резко снижает сахар в крови у собак.'],[/кост/,'Варёные и трубчатые кости давать нельзя: осколки травмируют пищевод и кишечник. Безопаснее специальные жевательные лакомства.'],[/алкогол|пиво|вино/,'Алкоголь опасен даже в малых дозах.'],[/кофе|энергетик/,'Кофеин опасен для животных.'],[/макадам/,'Орехи макадамия вызывают слабость и рвоту у собак.'],[/парацетамол|ибупрофен|аспирин|нурофен|анальгин/,'«Человеческие» обезболивающие без назначения врача опасны, парацетамол особенно опасен для кошек.'],[/лили/,'Лилии смертельно опасны для кошек — токсично всё растение, даже пыльца.']];
+function productCheck(text){
+ const q=text.toLowerCase();if(!/можно|дать|давать|съел|съела|сгрыз|лизнул/.test(q))return null;
+ const p=S.pets.find(x=>q.includes(x.name.toLowerCase().slice(0,3)))||S.pets[0];
+ const ate=/съел|съела|сгрыз|лизнул/.test(q);
+ if(p.allergy&&q.includes(p.allergy.toLowerCase().slice(0,4)))return{t:`${p.name}: нельзя — в профиле записана аллергия (${p.allergy.toLowerCase()}). Проверяйте состав кормов и лакомств, это частый скрытый ингредиент.`};
+ const d=DANGER.find(([r])=>r.test(q));if(!d)return null;
+ return{t:`${ate?'Это опасно.':'Нет.'} ${d[1]}${ate?'\n\nЕсли питомец уже это съел, позвоните в клинику сейчас, не дожидаясь симптомов, и скажите, что и сколько он съел.':''}`,go:ate?'check':null,gl:'Оценить срочность'}}
+
+/* ---------- Что-то не так? ---------- */
+const SYM=[['breath','Тяжело дышит в покое',3],['seiz','Судороги или потерял сознание',3],['blood','Кровь в рвоте, стуле или моче',3],['bloat','Живот вздут и твёрдый, пустые позывы к рвоте',3],['urine','Тужится в лотке без результата, не мочится',3],['poison','Мог съесть яд, лекарство, шоколад',3],['injury','Травма, падение, укус',3],['gums','Бледные или синюшные дёсны',3],
+ ['vomit2','Рвота больше 2 раз за сутки',2],['diar','Диарея',2],['noeat','Не ест больше суток',2],['letharg','Вялый, много спит',2],['limp','Хромает',2],['ear','Чешет ухо, трясёт головой',2],['cough','Кашляет',2],['eyes','Выделения из глаз, щурится',2],['pee','Пьёт и мочится больше обычного',2],
+ ['itch','Чешется, выпадает шерсть',1],['vomit1','Однократная рвота, в остальном бодр',1],['appet','Ест меньше обычного',1],['sneeze','Чихает',1]];
+const DUR={today:'началось сегодня','2d':'1–2 дня',long:'дольше 2 дней'};
+let ck={pet:null,sym:[],dur:'today',worse:false,res:null};
+function assess(){
+ const p=P(ck.pet);let l=Math.max(...ck.sym.map(id=>SYM.find(x=>x[0]===id)[2]));
+ const m=Math.floor(diff(TODAY,p.birth||TODAY)/30.44);const risk=ck.dur==='long'||ck.worse||(p.birth&&(m<6||m>120));
+ if(l===1&&risk)l=2;return{l,soon:l===2&&risk,risk,why:[ck.worse&&'состояние ухудшается',ck.dur==='long'&&'длится дольше 2 дней',p.birth&&m<6&&'питомец младше 6 месяцев',p.birth&&m>120&&'питомец старше 10 лет'].filter(Boolean)}}
+function vCheck(){
+ if(!P(ck.pet))ck.pet=petF!=='all'?petF:S.pets[0].id;const p=P(ck.pet);
+ const chip=x=>`<button class="chip ${x[2]===3?'warn':''} ${ck.sym.includes(x[0])?'on':''}" data-sym="${x[0]}" aria-pressed="${ck.sym.includes(x[0])}">${x[1]}</button>`;
+ const r=ck.res;
+ const out=!r?'':r.l===3?`<div class="urg u3"><h3>Срочно в клинику</h3><p style="margin:0">Это может быть опасно. Позвоните в ближайшую круглосуточную клинику и поезжайте сейчас, не дожидаясь ухудшения. Возьмите ветпаспорт, а врачу покажите историю к визиту.</p></div>`
+ :r.l===2?`<div class="urg u2"><h3>${r.soon?'Покажите врачу сегодня':'Покажите врачу в ближайшие 1–2 дня'}</h3><p style="margin:0">${r.soon?'Сам по себе признак не экстренный, но '+r.why.join(', ')+' — лучше не откладывать.':'Запишитесь на приём. До визита наблюдайте и записывайте изменения — врачу важны даты.'} Если появится что-то из опасных признаков — сразу в клинику.</p></div>`
+ :`<div class="urg u1"><h3>Можно понаблюдать дома</h3><p style="margin:0">Записывайте, что меняется. Если через 1–2 дня не станет лучше или появятся новые признаки, покажите питомца врачу.</p></div>`;
+ return`<h1>Что-то не так?</h1><p class="sub">Отметьте, что заметили, — подскажем, насколько срочно нужен врач. Это не диагноз: его ставит ветеринар.</p><hr class="rule">
+ <div class="bar">${S.pets.map(x=>`<button class="chip ${x.id===p.id?'on':''}" data-ckp="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+ <div class="cols"><div><h2>Опасные признаки</h2><div class="bar">${SYM.filter(x=>x[2]===3).map(chip).join('')}</div>
+ <h2>Другие признаки</h2><div class="bar">${SYM.filter(x=>x[2]<3).map(chip).join('')}</div>
+ <h2>Как давно</h2><div class="bar">${Object.entries(DUR).map(([k,t])=>`<button class="chip ${ck.dur===k?'on':''}" data-dur="${k}">${t}</button>`).join('')}<button class="chip ${ck.worse?'on':''}" data-worse aria-pressed="${ck.worse}">Становится хуже</button></div>
+ <div class="bar" style="margin-top:14px"><button class="btn" data-act="assess" ${ck.sym.length?'':'disabled style="opacity:.5"'}>Оценить срочность</button>${ck.sym.length?`<button class="mini" data-act="ckreset">Сбросить</button>`:''}</div></div>
+ <div>${out||`<div class="card"><p style="margin:0 0 8px"><b>Как это работает</b></p><p class="sub" style="margin:0;font-size:15px">Мы сверяем отмеченное с перечнем признаков, при которых ветеринары советуют ехать в клинику сразу, и учитываем длительность и возраст ${esc(p.name)}.</p></div>`}
+ ${r?`<h2>Что отметить для врача</h2><p style="margin:0 0 10px">Когда началось, ели и пили ли, какой стул и мочеиспускание, насколько активен. Если есть термометр — температура (норма у кошек и собак примерно 37,5–39,2 °C).</p><div class="bar"><button class="btn" data-act="cklog">Записать в журнал</button><button class="btn o" data-tab="history">История к визиту</button><button class="btn o" data-act="ice">Экстренная карточка</button></div>`:''}</div></div>`}
+
+/* ---------- экстренная карточка ---------- */
+function iceText(p){const meds=S.meds.filter(m=>m.pet===p.id&&diff(TODAY,m.start)>=0&&diff(TODAY,m.start)<m.days);
+ return[`${p.name} — ${p.sp==='dog'?'собака':'кошка'}, ${p.breed||'порода не указана'}, ${age(p.birth)}`,`Вес: ${p.weights.length?String([...p.weights].sort((a,b)=>a.d.localeCompare(b.d)).at(-1).v).replace('.',',')+' кг':'—'}`,`Чип: ${p.chip||'—'}`,`Аллергии: ${p.allergy||'не указаны'}`,`Сейчас принимает: ${meds.length?meds.map(m=>m.name+' ('+m.dose+')').join('; '):'ничего'}`,`Владелец: ${S.members[0].name}${p.phone?', '+p.phone:''}`,`Клиника: ${p.clinic||'не указана'}`].join('\n')}
+
+
+/* ---------- Поездка ---------- */
+const DEST={
+ ru:{n:'По России',titr:0,f1:0,note:'Для своего питомца внутри страны обычно достаточно ветпаспорта с действующей прививкой от бешенства. Правила РЖД и авиакомпаний различаются — уточните у перевозчика до покупки билета.'},
+ eaeu:{n:'Казахстан, Беларусь, Армения, Киргизия',titr:0,f1:1,cert:'ветсертификат формы №1',back:0},
+ ge:{n:'Грузия',titr:0,f1:1,cert:'свои формы сертификата и декларации',note:'У Грузии свои формы документов, а требования по титру менялись — сверьтесь с актуальным письмом Россельхознадзора.',back:1},
+ tr:{n:'Турция',titr:30,f1:1,cert:'ветсертификат формы 5а',note:'Не больше двух животных на одного пассажира.',back:1},
+ ae:{n:'ОАЭ',titr:21,f1:1,cert:'ветсертификат формы 5а',back:1},
+ eu:{n:'Страны ЕС',titr:30,eu:1,f1:1,cert:'евросправка',note:'Прививка от бешенства должна быть сделана строго после чипирования.',back:1},
+ fi:{n:'Финляндия',titr:30,eu:1,echino:1,f1:1,cert:'евросправка',note:'Собакам — обработка от эхинококка у ветеринара за 24–120 часов до ввоза.',back:1}};
+const TRN={cabin:'самолёт, в салоне',hold:'самолёт, в багажном отсеке',train:'поезд',car:'автомобиль'};
+let tripSel=null,tripNew=false,tripView='prep';
+function tripCalc(t){
+ const p=P(t.pet),c=DEST[t.dest],D=t.date,ch=[],tl=[];
+ const rab=p.vacs.find(v=>/бешен/i.test(v.name));const w=[...p.weights].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
+ if(t.owner==='0')ch.push(['bad','Питомец едет без владельца','Нужно разрешение через систему «Аргус» — это сложный случай. Оставьте заявку, разберём вручную.']);
+ if(t.dest!=='ru')ch.push(p.chip?['ok','Чип указан',p.chip+'. Для выезда за рубеж нужен чип стандарта ISO 11784/11785.']:['bad','Нет данных о чипе','Без чипа выезд за границу не оформить. Чипирование — в клинике за один визит.']);
+ let vacReady=null;
+ if(!rab)ch.push(['bad','Нет прививки от бешенства','Сделайте прививку и внесите её в паспорт — от неё считаются остальные сроки.']);
+ else if(rab.next<D){ch.push(['bad','Прививка закончится до поездки',`Действует до ${fdy(rab.next)}. Нужна ревакцинация — сделайте её как можно раньше.`]);vacReady=TODAY}
+ else{ch.push(['ok','Прививка от бешенства действует',`До ${fdy(rab.next)} — на дату поездки в силе.`]);vacReady=rab.d}
+ if(c.eu)ch.push(['warn','Проверьте порядок: чип, потом прививка','Для ЕС прививка, сделанная до чипа, не засчитывается. Сверьте даты в бумажном ветпаспорте.']);
+ if(c.titr){const early=vacReady?add(vacReady,c.titr):null,e2=early&&early>TODAY?early:TODAY,late=c.eu?add(D,-90):add(D,-21);
+  if(e2>late){const need=diff(e2,late);ch.push(['bad','Не успеваете с анализом на титр',`${c.eu?'Для ЕС кровь сдают минимум за 3 месяца до въезда':'Результат готовят 5–14 дней, нужен запас'}. Перенесите поездку хотя бы на ${need} ${pl(need,'день','дня','дней')}.`])}
+  else ch.push(['warn','Нужен анализ на титр антител',`Сдать кровь с ${fd(e2)} по ${fd(late)} в аккредитованной лаборатории (ВГНКИ или ВНИИЗЖ).`]);
+  tl.push([e2,'Сдать кровь на титр антител',e2>late?'К выбранной дате не успеть — сначала перенесите поездку.':`Крайний срок — ${fd(late)}. Результат 5–14 дней.`])}
+ if(rab&&rab.next<D)tl.unshift([TODAY,'Ревакцинация от бешенства','Чем раньше, тем больше запас по срокам.']);
+ if(t.tr==='cabin'&&w&&w.v>8)ch.push(['bad',`Вес ${String(w.v).replace('.',',')} кг — вряд ли в салон`,'Обычно в салон берут до 8–10 кг вместе с переноской. Скорее всего, нужен багажный отсек — уточните у авиакомпании.']);
+ if(/мопс|бульдог|пекин|ши-тцу|перс|брахи/i.test(p.breed||'')&&(t.tr==='cabin'||t.tr==='hold'))ch.push(['warn','Порода с коротким носом','Многие авиакомпании не перевозят таких животных в багажном отсеке или берут только грузом. Уточните до покупки билета.']);
+ if(c.note)ch.push(['warn','Особенности направления',c.note]);
+ tl.push([TODAY<add(D,-45)?add(D,-45):TODAY,t.tr==='cabin'||t.tr==='hold'?'Забронировать место для питомца у авиакомпании':t.tr==='train'?'Купить билет с местом для животного':'Проверить требования для поездки на машине','Количество мест для животных на рейсе ограничено — звоните до покупки билета.']);
+ if(c.echino&&p.sp==='dog')tl.push([add(D,-3),'Обработка от эхинококка у ветеринара','Окно — от 24 до 120 часов до въезда, отметка в паспорте.']);
+ if(c.f1)tl.push([add(D,-4),'Ветсвидетельство формы №1 в госветклинике','Не раньше чем за 5 дней до выезда. Оформляется через «Меркурий».']);
+ if(t.tr==='cabin'||t.tr==='hold')tl.push([add(D,-3),'Подтвердить перевозку питомца','Обычно за 36–72 часа до вылета.']);
+ tl.push([D,t.dest==='ru'?'В дорогу: ветпаспорт и переноска':'Ветконтроль на границе: '+c.cert,t.dest==='ru'?'Возьмите воду, пелёнки и аптечку.':'В аэропорт — за 3–4 часа. Онлайн-запись на ветконтроль — eCert.']);
+ if(t.tr!=='car'){const s0=add(D,-28);tl.push([s0<TODAY?TODAY:s0,'Начать приучать к переноске','По 10–15 минут в день с лакомством. К поездке питомец должен спокойно сидеть в ней.'])}
+ if(t.back){const long=c.back&&diff(t.back,D)>90;if(long)ch.push(['warn','Поездка дольше 90 дней','С сертификатом формы 5а без дополнительных исследований можно вернуться только в течение 90 дней — уточните требования заранее.']);
+  tl.push([t.back,t.dest==='ru'?'Обратная дорога':'Возвращение: ветконтроль на въезде в Россию',t.dest==='ru'?'Ветпаспорт и переноска под рукой.':long?'Срок 90 дней превышен — нужны дополнительные документы.':'Документы из поездки и ветпаспорт — под рукой.'],[add(t.back,1),'Обработка от паразитов после поездки','Особенно если были на юге, в лесу или на природе.'],[add(t.back,2),'Наблюдать 10–14 дней после возвращения','Аппетит, стул, кожа, клещи — записывайте в журнал. Если что-то не так — раздел «Что-то не так?».'])}
+ else if(c.back)tl.push([add(D,90),'Возвращение в Россию','С сертификатом формы 5а — в течение 90 дней без дополнительных исследований.']);
+ tl.sort((a,b)=>a[0].localeCompare(b[0]));return{p,c,ch,tl}}
+function vTrip(){
+ S.trips=S.trips||[];const t=tripNew?null:S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);
+ const tabs=S.trips.length?`<div class="bar">${S.trips.map(x=>`<button class="chip ${t&&x.id===t.id?'on':''}" data-trip="${x.id}">${esc(P(x.pet).name)} · ${esc(DEST[x.dest].n.split(',')[0])}</button>`).join('')}<button class="chip ${t?'':'on'}" data-act="tripnew">+ Новая поездка</button></div>`:'';
+ const src=`<p class="sub" style="font-size:13px;margin-top:22px">Требования собраны по материалам Россельхознадзора, проверено 30 ноября 2026 г. Правила меняются: перед поездкой сверьтесь с <a href="https://fsvps.gov.ru" target="_blank" rel="noopener">fsvps.gov.ru</a> и перевозчиком.</p>`;
+ const conc=`<div class="card" style="margin-top:14px"><b>Сложный случай?</b><p class="sub" style="font-size:15px;margin:4px 0 10px">Несколько животных, транзит, редкая страна или питомец едет без вас — составим план вручную за 24 часа.</p><button class="btn o" data-act="concierge">Оставить заявку</button></div>`;
+ if(!t)return`<h1>Поездка с питомцем</h1><p class="sub">Проверим ветпаспорт под требования страны и рассчитаем даты от дня выезда — чтобы ничего не пришлось переделывать.</p><hr class="rule">${tabs}
+ <div class="cols"><form id="tripf"><div class="two">${SEL('pet','Кто едет',petOpts(),curPet())}${SEL('dest','Куда',Object.entries(DEST).map(([k,v])=>[k,v.n]),'tr')}${F('date','Дата выезда','date',add(TODAY,75),`min="${TODAY}" required`)}${SEL('tr','Как',Object.entries(TRN).map(([k,v])=>[k,v[0].toUpperCase()+v.slice(1)]),'cabin')}${F('back','Дата возвращения, если знаете','date','',`min="${TODAY}"`)}</div>${SEL('owner','Вы едете вместе с питомцем?',[['1','Да'],['0','Нет, питомец едет без меня']],'1')}<button class="btn w">Проверить и рассчитать даты</button></form>
+ <div><div class="card"><b>Что проверим</b><ul style="margin:8px 0 0;padding-left:20px;color:var(--mut)"><li>чип и порядок «чип → прививка»</li><li>срок прививки от бешенства на дату поездки</li><li>успеваете ли с анализом на титр</li><li>вес и порода — для перевозки в самолёте</li><li>окно для ветсвидетельства и ветконтроль</li></ul></div>${conc}</div></div>${src}`;
+ const r=tripCalc(t),left=diff(t.date,TODAY),bad=r.ch.filter(x=>x[0]==='bad').length,warn=r.ch.filter(x=>x[0]==='warn').length;
+ const tag={ok:'<span class="tag today">в порядке</span>',warn:'<span class="tag plus">проверьте</span>',bad:'<span class="tag late">проблема</span>'};
+ const item=(x,lock)=>`<div class="row" ${lock?'style="filter:blur(4px);user-select:none" aria-hidden="true"':''}><div class="t"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div><span class="tag ${x[0]<TODAY?'late':x[0]===TODAY?'today':''}">${x[0]===TODAY?'сегодня':fd(x[0])}</span></div>`;
+ return`<h1>${esc(r.p.name)} → ${esc(r.c.n)}</h1><p class="sub">Выезд ${fdy(t.date)} · ${TRN[t.tr]}</p><hr class="rule">${tabs}
+ <div class="stats"><div class="stat"><b>${left}</b><span>${pl(left,'день','дня','дней')} до выезда</span></div><div class="stat"><b>${bad}</b><span>${pl(bad,'проблема','проблемы','проблем')}</span></div><div class="stat"><b>${warn}</b><span>проверить</span></div><div class="stat"><b>${r.tl.length}</b><span>шагов в плане</span></div></div>
+ <div class="bar" role="tablist">${[['prep','Документы и даты'],['pack','Вещи'],['day','День поездки'],['there','На месте']].map(([k,l])=>`<button class="chip ${tripView===k?'on':''}" data-tv="${k}" role="tab" aria-selected="${tripView===k}">${l}</button>`).join('')}</div>
+ ${tripView==='pack'?vPack(t,r):tripView==='day'?vDay(t,r):tripView==='there'?vThere(t,r):`<div class="cols"><div><h2>Проверка ветпаспорта</h2>${r.ch.map(x=>`<div class="row"><div class="t"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div>${tag[x[0]]}</div>`).join('')}${conc}</div>
+ <div><h2>План по датам</h2>${t.paid?r.tl.map(x=>item(x)).join('')+`<div class="bar" style="margin-top:14px"><button class="btn" data-act="tripadd" ${t.added?'disabled style="opacity:.5"':''}>${t.added?'Даты уже в плане ухода':'Добавить даты в план и напоминания'}</button></div>`
+ :item(r.tl[0])+r.tl.slice(1,3).map(x=>item(x,1)).join('')+`<div class="ice" style="margin-top:14px"><b style="font-family:var(--serif);font-size:22px;color:var(--hd)">Персональный план поездки</b><p style="margin:6px 0 12px">Все ${r.tl.length} ${pl(r.tl.length,'шаг','шага','шагов')} с датами, напоминания в календаре ухода и список документов в дорогу.</p><div class="bar"><button class="btn y" data-trippay="once">Разово за поездку — 490 ₽</button><button class="btn o" data-trippay="plus">В подписке Плюс</button></div></div>`}
+ <p class="sub" style="font-size:14px;margin-top:12px">Документы в дорогу — в разделе «Питомцы и ветпаспорт»: скан паспорта, результат титра, сертификат.</p></div></div>`}${src}`}
+
+/* ---------- Поездка: вещи, день поездки, на месте ---------- */
+function packList(t,p){const dog=p.sp==='dog',air=t.tr==='cabin'||t.tr==='hold';
+ const meds=S.meds.filter(m=>m.pet===p.id&&diff(TODAY,m.start)>=0&&diff(t.date,m.start)<m.days);
+ return[['Документы',[['docs','Ветпаспорт и сертификаты — оригиналы',t.dest==='ru'?'':'Копии — в телефоне, раздел «Питомцы и ветпаспорт»'],['ice','Экстренная карточка на английском','Вкладка «День поездки»'],['tag','Адресник с телефоном на ошейнике','Чип не заменяет адресник: его прочитают только в клинике']]],
+ ['Переноска и дорога',[...(t.tr!=='car'||!dog?[['carrier',air?'Переноска по требованиям перевозчика':'Переноска или клетка',air?'Размеры и вес уточните у авиакомпании':'']]:[]),['pads','Впитывающие пелёнки, 3–4 штуки',''],['bowl','Складная миска и вода',''],['toy','Вещь с запахом дома или любимая игрушка','Помогает спокойнее перенести дорогу'],...(dog?[['leash','Поводок и ошейник или шлейка',''],['muzzle','Намордник','В транспорте и общественных местах может понадобиться'],['bags','Пакеты для выгула','']]:[['harness','Шлейка с поводком','На досмотре кошку достают из переноски — так она не убежит'],['litter','Одноразовый лоток и наполнитель','']])]],
+ ['Еда и здоровье',[['food','Привычный корм на всю поездку и 2–3 дня запаса','Смена корма в дороге — частая причина расстройства'],...meds.map(m=>['med_'+m.id,m.name+' — на весь срок',m.dose]),['kit','Аптечка: бинт, антисептик, пинцет для клещей','Состав и успокоительные обсудите с ветеринаром'],['tick','Средство от клещей и блох — обработать до выезда','']]]]}
+function vPack(t,r){const L=packList(t,r.p),all=L.flatMap(g=>g[1]),done=all.filter(x=>t.pack&&t.pack[x[0]]).length;
+ return`<div class="cols"><div>${L.map(([h,items])=>`<h2>${h}</h2>${items.map(([id,l,n])=>`<div class="row"><button class="tick ${t.pack&&t.pack[id]?'on':''}" data-pk="${esc(id)}" aria-label="Отметить: ${esc(l)}">✓</button><div class="t"><b>${esc(l)}</b>${n?`<small>${esc(n)}</small>`:''}</div></div>`).join('')}`).join('')}</div>
+ <div><div class="card"><div class="stats" style="margin:0"><div class="stat"><b>${done}</b><span>из ${all.length} собрано</span></div></div><div style="height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:12px"><i style="display:block;height:100%;width:${Math.round(done/all.length*100)}%;background:var(--g)"></i></div>
+ <p class="sub" style="font-size:15px;margin:12px 0 0">Список собран под ${r.p.sp==='dog'?'собаку':'кошку'}, ${TRN[t.tr]} и лекарства, которые ${esc(r.p.name)} сейчас принимает.</p></div></div></div>`}
+function daySteps(t,r){const c=r.c,air=t.tr==='cabin'||t.tr==='hold',dog=r.p.sp==='dog';
+ if(air)return[['Утром дома',`${dog?'Прогулка':'Лоток'}, лёгкая еда заранее — за сколько часов до вылета, уточните у ветеринара. Воду не ограничивайте.`],['Выезд в аэропорт','Приезжайте за 3–4 часа: ветконтроль и регистрация с животным занимают время.'],...(t.dest==='ru'?[]:[['Ветконтроль',`Покажите ветпаспорт и ${c.cert}. Онлайн-запись — через eCert.`]]),['Регистрация','Сообщите о животном, переноску взвесят вместе с питомцем.'+(t.tr==='hold'?' Переноску сдают в багаж на отдельной стойке.':'')],['Досмотр',dog?'Собаку проводят через рамку на поводке, переноску просвечивают отдельно.':'Кошку достают из переноски — держите на шлейке, переноску просвечивают отдельно.'],['В полёте',t.tr==='cabin'?'Переноска под креслом впереди, не открывайте её в салоне.':'Попросите экипаж подтвердить, что питомец на борту.'],['После прилёта',t.dest==='ru'?'Заберите питомца, дайте воду и время успокоиться.':'Ветконтроль страны прибытия: документы держите под рукой, не в багаже.']];
+ if(t.tr==='train')return[['Перед выездом',`${dog?'Длинная прогулка':'Лоток'} и лёгкая еда за несколько часов.`],['Посадка','Билет на питомца и ветпаспорт — проводнику. '+(dog?'Крупной собаке может понадобиться намордник и выкуп купе — проверьте правила перевозчика.':'Кошка едет в переноске.')],['В пути','Вода на стоянках, пелёнка в переноске. '+(dog?'Выгул — только на длинных стоянках, на поводке.':'Не выпускайте кошку в купе при открытой двери.')],['По приезде','Дайте осмотреться в спокойном месте, проверьте, нет ли щелей, куда можно спрятаться.']];
+ return[['Перед выездом','Прогулка или лоток, лёгкая еда за несколько часов — так меньше укачивает.'],['В машине',dog?'Собака пристёгнута автомобильным ремнём или едет в закреплённой клетке.':'Переноска закреплена ремнём, кошку не выпускайте в салон.'],['Остановки',dog?'Каждые 2–3 часа: вода и короткая прогулка на поводке.':'Вода на остановках, лоток — в переноске или на пелёнке.'],['Не оставляйте в машине','Даже на 10 минут: летом салон нагревается очень быстро.'],...(t.dest!=='ru'?[['Граница',`Ветконтроль на пункте пропуска: ветпаспорт и ${c.cert}.`]]:[])]}
+const TRL={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+const tr=x=>String(x||'').split('').map(ch=>{const l=ch.toLowerCase(),r=TRL[l];return r===undefined?ch:(ch!==l?r.charAt(0).toUpperCase()+r.slice(1):r)}).join('');
+const BREED=[[/лабрадор/i,'Labrador Retriever'],[/британ/i,'British Shorthair'],[/шотланд/i,'Scottish Fold'],[/мейн/i,'Maine Coon'],[/мопс/i,'Pug'],[/французск.*бульдог/i,'French Bulldog'],[/английск.*бульдог/i,'English Bulldog'],[/овчарк/i,'Shepherd'],[/той-?терьер/i,'Toy Terrier'],[/йорк/i,'Yorkshire Terrier'],[/шпиц/i,'Spitz'],[/корги/i,'Welsh Corgi'],[/хаски/i,'Siberian Husky'],[/сфинкс/i,'Sphynx'],[/беспород|метис/i,'mixed breed']];
+const breedEn=b=>{if(!b)return'';const m=BREED.find(([r])=>r.test(b));return m?m[1]:tr(b)};
+const ALG=[[/кур/i,'chicken'],[/говяд/i,'beef'],[/индей/i,'turkey'],[/рыб/i,'fish'],[/молок|лактоз/i,'dairy'],[/пшениц|злак|глютен/i,'wheat / grain'],[/яйц/i,'eggs']];
+const algEn=a=>{const r=ALG.filter(([x])=>x.test(a)).map(x=>x[1]);return r.length?r.join(', '):a};
+function iceEn(p){const meds=S.meds.filter(m=>m.pet===p.id&&diff(TODAY,m.start)>=0&&diff(TODAY,m.start)<m.days);const w=[...p.weights].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
+ return['PET EMERGENCY CARD',`Name: ${tr(p.name)}`,`Species: ${p.sp==='dog'?'dog':'cat'}${p.breed?', '+breedEn(p.breed):''}`,`Born: ${p.birth||'—'}`,`Weight: ${w?w.v+' kg':'—'}`,`Microchip: ${p.chip||'—'}`,`Allergies: ${p.allergy?algEn(p.allergy):'none known'}`,`Current medication: ${meds.length?meds.map(m=>tr(m.name)).join(', ')+' (see vet passport)':'none'}`,`Owner: ${tr(S.members[0].name)}${p.phone?', '+p.phone:''}`,`Home vet: ${p.clinic?tr(p.clinic):'—'}`].join('\n')}
+const PHR={en:[['Где ближайшая ветклиника?','Where is the nearest vet clinic?'],['Мой питомец заболел.','My cat / dog is sick.'],['Это срочно.','It is an emergency.'],['У него аллергия на…','He / she is allergic to…'],['Он принимает это лекарство.','He / she takes this medication.']],
+ tr:[['Где ближайшая ветклиника?','En yakın veteriner kliniği nerede?'],['Моя кошка / собака заболела.','Kedim / Köpeğim hasta.'],['Это срочно.','Acil durum.']],
+ fi:[['Где ближайшая ветклиника?','Missä on lähin eläinlääkäri?'],['Моя кошка / собака заболела.','Kissani / Koirani on sairas.'],['Это срочно.','Tämä on hätätapaus.']]};
+function vDay(t,r){const st=daySteps(t,r);
+ return`<div class="cols"><div><h2>${fd(t.date)} — по шагам</h2>${st.map((x,i)=>`<div class="row"><span class="tick on" aria-hidden="true" style="font-size:15px">${i+1}</span><div class="t"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join('')}
+ <p class="sub" style="font-size:14px;margin-top:12px">Правила перевозчиков различаются — проверьте у своего.</p></div>
+ <div>${t.dest==='ru'?'':`<h2>Экстренная карточка на английском</h2><div class="ice"><pre class="hist" style="background:none;border:0;padding:0;margin:0 0 10px">${esc(iceEn(r.p))}</pre><button class="btn y" data-act="iceen">Скопировать</button></div>`}
+ <h2>Документы офлайн</h2><p style="margin:0">Ветпаспорт, результат титра и сертификат лежат в разделе «Питомцы и ветпаспорт». В установленном приложении они открываются и без интернета.</p></div></div>`}
+function vThere(t,r){const d=t.dest,dog=r.p.sp==='dog';
+ const risks=[...(['tr','eu','ae'].includes(d)?[['Жара','Гуляйте рано утром и вечером, проверяйте асфальт ладонью, вода всегда с собой. Не оставляйте питомца в машине.']]:[]),...(dog&&['tr','eu','ge'].includes(d)?[['Болезни юга','На юге Европы, в Турции и Грузии у собак есть риск лейшманиоза и дирофиляриоза. Профилактику обсудите с ветеринаром до поездки.']]:[]),...(d==='fi'?[['Холод и реагенты','Зимой мойте лапы после прогулки, при сильном морозе сокращайте прогулки.']]:[]),['Клещи','Осматривайте питомца после прогулок на природе, пинцет для клещей — в аптечке.'],['Если потерялся','Чип и адресник помогут вернуть питомца. Сообщите в ближайшие ветклиники и приюты, разместите объявление с фото.']];
+ const ph=[['По-английски',PHR.en],...(d==='tr'?[['По-турецки',PHR.tr]]:d==='fi'?[['По-фински',PHR.fi]]:[])];
+ const NEED=[['stay','Жильё, куда пускают с питомцем'],['ins','Страховка питомца на время поездки'],['vet','Ветеринар онлайн в поездке'],['sit','Передержка, если питомец остаётся дома']];
+ return`<div class="cols"><div><h2>Ветеринар рядом</h2><p style="margin:0 0 10px">Найдите круглосуточную клинику рядом с жильём ещё до приезда.</p><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.google.com/maps/search/24+hour+veterinary+clinic" target="_blank" rel="noopener">Найти на карте</a>
+ <h2>Фразы для ветеринара</h2>${ph.map(([h,L])=>`<p class="sub" style="margin:12px 0 0;font-size:14px">${h}</p>`+L.map(([a,b])=>`<div class="row"><div class="t"><small>${esc(a)}</small><b>${esc(b)}</b></div></div>`).join('')).join('')}
+ <h2>На что обратить внимание</h2>${risks.map(([a,b])=>`<div class="row"><div class="t"><b>${a}</b><small>${b}</small></div></div>`).join('')}
+ <p class="sub" style="font-size:14px;margin-top:12px">Напоминания о корме и лекарствах идут по времени телефона: после смены часового пояса они сдвинутся сами.</p></div>
+ <div><h2>Что ещё нужно в поездке?</h2><p class="sub" style="font-size:15px;margin:0 0 10px">Отметьте, что пригодилось бы, — добавим в первую очередь.</p><div class="bar">${NEED.map(([k,l])=>`<button class="chip ${(t.need||[]).includes(k)?'on':''}" data-need="${k}" aria-pressed="${(t.need||[]).includes(k)}">${l}</button>`).join('')}</div></div></div>`}
+
+function tripPay(kind){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);track('trip_pay',kind==='once'?'разово 490 ₽':'в Плюсе');
+ modal('План поездки',`<p class="sub" style="margin:0 0 14px">Оплата пока не подключена — мы запускаемся. Оставьте контакт: пришлём напоминания перед ключевыми датами, а план откроется прямо сейчас бесплатно.</p>`+F('c','Почта, телефон или Telegram','text','','required maxlength="80"'),
+ f=>{T.contacts.push({c:f.c.trim(),plan:'поездка, '+(kind==='once'?'разово':'Плюс')});track('contact','поездка');t.paid=true;toast('План поездки открыт')},'Открыть план');
+ $('#mf').insertAdjacentHTML('beforeend','<button class="mini" type="button" data-act="tripskip" style="width:100%">Не сейчас</button>')}
+
+
+/* ---------- мобильное приложение ---------- */
+const TB=[['today','Сегодня','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['check','Симптомы','<path d="M12 21s-7-4.4-9-9.2C1.6 8.3 3.8 5 7.2 5c2 0 3.4 1.1 4.8 2.8C13.4 6.1 14.8 5 16.8 5c3.4 0 5.6 3.3 4.2 6.8C19 16.6 12 21 12 21z"/><path d="M6 12h3l1.5-2.5L13 15l1.5-3H18"/>'],['journal','Журнал','<path d="M5 4h14v17H5z"/><path d="M9 9h6M9 13h6M9 17h3"/>'],['pets','Питомцы','<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><path d="M8 17.5c0-2.5 1.8-5 4-5s4 2.5 4 5c0 1.5-1.4 2-4 2s-4-.5-4-2z"/>'],['more','Ещё','<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']];
+const MORE=['ai','plan','history','trip','family'];
+let deferredInstall=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(S&&tab==='today')render()});
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
+function instCard(){
+ if(standalone()||innerWidth>760)return'';try{if(localStorage.getItem('latora-inst-hide'))return''}catch(e){}
+ return`<div class="inst"><div class="t"><b>Установите LATORA на телефон</b><small>${deferredInstall?'Приложение появится на главном экране и будет работать без интернета.':isIOS()?'В Safari нажмите «Поделиться», затем «На экран «Домой»».':'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».'}</small>${deferredInstall?'<div style="margin-top:10px"><button class="btn" data-act="install">Установить</button></div>':''}</div><button class="mini" data-act="insthide" aria-label="Скрыть">✕</button></div>`}
+function tabbar(){
+ const tb=$('#tabbar');if(!S){tb.innerHTML='';return}
+ const items=helper()?TB.filter(([k])=>k==='today'||k==='journal'):TB;
+ tb.style.gridTemplateColumns=`repeat(${items.length},minmax(0,1fr))`;
+ tb.innerHTML=items.map(([k,t,ic])=>`<button class="${k===tab||(k==='more'&&MORE.includes(tab))?'on':''}" ${k==='more'?'data-act="more"':`data-tab="${k}"`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${t}</button>`).join('')}
+
+/* ---------- План и календарь ---------- */
+function occ(t,from,to){const o=[];if(!t.repeat){if(t.date>=from&&t.date<=to)o.push(t.date);return o}
+ let d=t.date;if(d<from){const k=Math.ceil(diff(from,d)/t.repeat);d=add(d,k*t.repeat)}
+ if(t.date<TODAY&&t.date>=from)o.push(t.date);
+ while(d<=to){if(!(t.date<TODAY&&d===t.date))o.push(d);d=add(d,t.repeat)}return o}
+function vPlan(){
+ if(!calM){const n=new Date();calM={y:n.getFullYear(),m:n.getMonth()}}
+ const ts=byPet(S.tasks);
+ const head=`<h1>План и календарь</h1><p class="sub">Стартовый план создаётся вместе с карточкой питомца. Меняйте его под рекомендации своего врача.</p>${petChips()}
+ <div class="bar"><button class="chip ${calView==='list'?'on':''}" data-cv="list">Список</button><button class="chip ${calView==='month'?'on':''}" data-cv="month">Месяц</button><span class="r"></span><button class="btn o" data-act="aifill">Подобрать план с ИИ</button><button class="btn" data-act="addtask">+ Добавить</button></div>`;
+ if(calView==='list'){
+  const daily=ts.filter(t=>t.repeat===1).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const other=ts.filter(t=>t.repeat!==1).sort((a,b)=>a.date.localeCompare(b.date));
+  const row=t=>`<div class="row"><div class="t"><b>${esc(t.title)}${t.time?' · '+t.time:''}</b><small>${esc(P(t.pet).name)}${t.note?' · '+esc(t.note):''} · ${REP[t.repeat]||'каждые '+t.repeat+' дн.'}</small></div>${t.repeat===1?'':dueTag(t.date)}<button class="mini" data-deltask="${t.id}" aria-label="Удалить">✕</button></div>`;
+  return head+`<div class="cols"><div><h2>Регулярный уход</h2>${other.map(row).join('')||'<p class="empty">Пусто</p>'}</div><div><h2>Каждый день</h2>${daily.map(row).join('')||'<p class="empty">Пусто</p>'}</div></div>`}
+ const first=new Date(calM.y,calM.m,1),start=add(iso(first),-((first.getDay()+6)%7)),end=add(start,41);
+ const daily=[...new Set(ts.filter(t=>t.repeat===1).map(t=>t.title.toLowerCase()))];
+ const map={};ts.filter(t=>t.repeat!==1).forEach(t=>occ(t,start,end).forEach(d=>(map[d]=map[d]||[]).push(t)));
+ const title=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+ return head+`<div class="bar" style="align-items:center"><button class="mini" data-cm="-1" aria-label="Предыдущий месяц">←</button><b style="font-size:18px">${title[0].toUpperCase()+title.slice(1)}</b><button class="mini" data-cm="1" aria-label="Следующий месяц">→</button>${daily.length?`<span class="sub" style="margin:0 0 0 auto;font-size:14px">Каждый день: ${esc(daily.join(', '))}</span>`:''}</div>
+ <div class="cal">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>`<div class="h">${d}</div>`).join('')}
+ ${Array.from({length:42},(_,i)=>{const d=add(start,i);const ev=map[d]||[];const out=new Date(d+'T12:00').getMonth()!==calM.m;
+  return`<div class="day ${out?'out':''} ${d===TODAY?'now':''} ${ev.length?'has':''}"><span class="n">${+d.slice(8)}</span>${ev.slice(0,3).map(t=>`<span class="ev ${t.date<TODAY&&d===t.date?'late':t.vac||t.kind==='vet'?'vac':''}" title="${esc(P(t.pet).name+': '+t.title)}">${S.pets.length>1&&petF==='all'?esc(P(t.pet).name[0])+' · ':''}${esc(t.title)}</span>`).join('')}${ev.length>3?`<span class="ev">ещё ${ev.length-3}</span>`:''}</div>`}).join('')}</div>`}
+
+/* ---------- Журнал ---------- */
+function vJournal(){
+ const l=byPet(S.log).filter(x=>logF==='Все'||x.t===logF).sort((a,b)=>(b.d+b.time).localeCompare(a.d+a.time));
+ return`<h1>Журнал</h1><p class="sub">Что заметили — симптомы, питание, визиты. Врачу важны даты и детали, а здесь видно, кто записал.</p>${petChips()}
+ <div class="bar">${['Все',...LOGT].map(t=>`<button class="chip ${t===logF?'on':''}" data-lf="${t}">${t}</button>`).join('')}<span class="r"></span><button class="btn" data-act="addlog">+ Запись</button></div>
+ ${l.map(x=>`<div class="row"><div class="t"><small>${fdy(x.d)}, ${x.time} · ${esc(P(x.pet).name)} · ${esc(x.t)} · ${esc(mem(x.by))}</small><b style="font-weight:400">${esc(x.text)}</b></div><button class="mini" data-dellog="${x.id}" aria-label="Удалить">✕</button></div>`).join('')||'<p class="empty">Записей пока нет.</p>'}`}
+
+/* ---------- История к визиту ---------- */
+function adh(m){let due=0,dn=0;for(let k=0;k<m.days;k++){const d=add(m.start,k);if(d>TODAY)break;m.times.forEach((t,i)=>{if(d===TODAY&&t>now())return;due++;if(m.marks[d+'|'+i])dn++})}return due?Math.round(dn/due*100):100}
+function build(p,days,q){
+ const from=add(TODAY,-days);
+ const L=S.log.filter(x=>x.pet===p.id&&x.d>=from&&x.t!=='Уход').sort((a,b)=>(a.d+a.time).localeCompare(b.d+b.time));
+ const ws=[...p.weights].sort((a,b)=>a.d.localeCompare(b.d)).slice(-3);
+ const ms=S.meds.filter(m=>m.pet===p.id&&add(m.start,m.days)>=from);
+ const tr=S.tasks.filter(t=>t.pet===p.id&&/обработк|глистогон/i.test(t.title));
+ return[`${p.name} — ${p.sp==='dog'?'собака':'кошка'}, ${p.breed||'порода не указана'}`,`${p.sex||''} · возраст ${age(p.birth)} · чип ${p.chip||'—'}`,`Аллергии: ${p.allergy||'не указаны'}`,`Питание: ${p.food||'не указано'}`,'',
+ `Вес: ${ws.length?ws.map(w=>fd(w.d)+' — '+String(w.v).replace('.',',')+' кг').join('; '):'нет данных'}`,'',
+ 'Прививки:',...(p.vacs.length?p.vacs.map(v=>`• ${v.name}: ${fdy(v.d)}, действует до ${fdy(v.next)}`):['• нет данных']),
+ ...(tr.length?['','Профилактика:',...tr.map(t=>`• ${t.title}: ${REP[t.repeat]}, ${t.date<TODAY?'просрочено с '+fd(t.date):'следующая '+fd(t.date)}`)]:[]),'',
+ `Наблюдения за ${days} дн.:`,...(L.length?L.map(x=>`• ${fd(x.d)} — ${x.t.toLowerCase()}: ${x.text}`):['• записей нет']),'',
+ 'Лечение:',...(ms.length?ms.map(m=>`• ${m.name}, ${m.dose}, ${m.times.length} р/день, ${m.days} дн. с ${fd(m.start)}; соблюдение ${adh(m)}%`):['• нет']),'',
+ 'Вопросы к врачу:',q||'—'].join('\n')}
+function vHistory(){
+ if(!plus())return`<h1>История к визиту</h1><p class="sub">Сводка для ветеринара из паспорта, журнала и курса лечения — в одно нажатие. Не нужно вспоминать даты в кабинете.</p>
+ <div class="card" style="max-width:560px"><span class="tag plus">Плюс</span><p>Доступно на тарифе Плюс: 199 ₽ в месяц или 1 490 ₽ в год, первые 14 дней бесплатно.</p><button class="btn y" data-act="paywall">Попробовать Плюс</button></div>`;
+ if(typeof S.q!=='object'||!S.q)S.q={};const last=S.log.filter(l=>l.t!=='Уход').sort((a,b)=>(b.d+b.time).localeCompare(a.d+a.time))[0];const p=P(histPet)||(last&&P(last.pet))||S.pets[0];histPet=p.id;
+ return`<h1>История к визиту</h1><p class="sub">Покажите врачу с экрана или отправьте в мессенджер клиники.</p>
+ <div class="bar">${S.pets.map(x=>`<button class="chip ${x.id===p.id?'on':''}" data-hp="${x.id}">${esc(x.name)}</button>`).join('')}</div>
+ <div class="cols"><div><pre class="hist" id="hist"></pre><button class="btn" data-act="copy">Скопировать для врача</button></div>
+ <div><label class="f">Период<select id="hd"><option value="30">Последние 30 дней</option><option value="90">3 месяца</option><option value="365">Год</option></select></label>
+ <label class="f">Вопросы к врачу<textarea id="hq" rows="4" placeholder="Что хотите спросить у врача">${esc(S.q[p.id]||'')}</textarea></label><p class="sub" style="font-size:14px">Сводка обновляется сразу, как только вы добавляете записи в журнал.</p></div></div>`}
+function updHist(){const h=$('#hist');if(!h)return;S.q[histPet]=$('#hq').value;save();h.textContent=build(P(histPet),+$('#hd').value,S.q[histPet])}
+
+/* ---------- Питомцы ---------- */
+function spark(ws){if(ws.length<2)return'';const a=[...ws].sort((x,y)=>x.d.localeCompare(y.d)),v=a.map(x=>x.v),mn=Math.min(...v),mx=Math.max(...v),r=mx-mn||1,W=300,H=80;
+ return`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Динамика веса"><polyline fill="none" stroke="var(--g)" stroke-width="3" vector-effect="non-scaling-stroke" points="${a.map((x,i)=>(10+i*(W-20)/(a.length-1))+','+(H-12-(x.v-mn)/r*(H-24))).join(' ')}"/></svg>`}
+function vPets(){
+ const p=P(petSel)||S.pets[0];petSel=p.id;const w=[...p.weights].sort((a,b)=>a.d.localeCompare(b.d)).at(-1);
+ return`<h1>Питомцы и ветпаспорт</h1><p class="sub">Цифровая копия ветпаспорта всегда под рукой. Бумажный документ она не заменяет.</p>
+ <div class="bar">${S.pets.map(x=>`<button class="chip ${x.id===p.id?'on':''}" data-ps="${x.id}">${esc(x.name)}</button>`).join('')}<button class="chip" data-act="addpet">+ Питомец</button></div>
+ <div class="cols"><div><div class="pethead"><label class="ava" title="Загрузить фото" style="cursor:pointer">${avatar(p)}<input type="file" accept="image/*" id="photo" hidden></label><div><h3>${esc(p.name)}</h3><span class="sub">${p.sp==='dog'?'Собака':'Кошка'}, ${esc(p.breed||'порода не указана')}</span></div></div>
+ <dl class="kv"><dt>Владелец</dt><dd>${esc(S.members[0].name)}</dd><dt>Пол</dt><dd>${esc(p.sex||'—')}</dd><dt>Дата рождения</dt><dd>${p.birth?fdy(p.birth)+' ('+age(p.birth)+')':'—'}</dd><dt>Вес</dt><dd>${w?String(w.v).replace('.',',')+' кг, '+fd(w.d):'—'}</dd><dt>Чип</dt><dd>${esc(p.chip||'—')}</dd><dt>Аллергии</dt><dd>${esc(p.allergy||'не указаны')}</dd><dt>Рацион</dt><dd>${esc(p.food||'—')}</dd></dl>
+ <div class="bar" style="margin-top:14px"><button class="btn o" data-act="editpet">Редактировать</button><button class="btn o" data-act="addweight">+ Вес</button></div>${p.weights.length>1?'<p class="sub" style="margin:16px 0 0;font-size:14px">Вес по последним взвешиваниям</p>'+spark(p.weights):''}</div>
+ <div><h2>Прививки<button class="mini r" data-act="addvac">+ Добавить</button></h2>
+ ${p.vacs.map(v=>{const n=diff(v.next,TODAY);return`<div class="row"><div class="t"><b>${esc(v.name)}</b><small>сделана ${fdy(v.d)}</small></div><span class="tag ${n<0?'late':n<30?'plus':'today'}">до ${fdy(v.next)}</span></div>`}).join('')||'<p class="empty">Прививок пока нет.</p>'}
+ <h2>Документы<label class="mini r" style="cursor:pointer">+ Файл<input type="file" id="docin" multiple hidden></label></h2>
+ ${p.docs.map(d=>`<div class="row"><div class="t"><b style="font-weight:400">${esc(d.name)}</b><small>добавлен ${fdy(d.d)}</small></div><button class="mini" data-deldoc="${d.id}" aria-label="Удалить">✕</button></div>`).join('')||'<p class="empty">Сфотографируйте страницы ветпаспорта и анализы.</p>'}
+ <h2>Экстренная карточка</h2><div class="ice"><pre class="hist" style="background:none;border:0;padding:0;margin:0 0 10px">${esc(iceText(p))}</pre><button class="btn y" data-act="icecopy">Скопировать</button> <span class="sub" style="font-size:14px">Для догситтера, соседей или клиники</span></div></div></div>`}
+
+/* ---------- Семья ---------- */
+function vFamily(){
+ if(!plus())return`<h1>Семья</h1><p class="sub">Все близкие видят один план и отметки друг друга — никто не покормит дважды и не забудет лекарство.</p>
+ <div class="card" style="max-width:560px"><span class="tag plus">Плюс</span><p>До 4 человек в семье на тарифе Плюс.</p><button class="btn y" data-act="paywall">Попробовать Плюс</button></div>`;
+ const feed=S.log.slice().sort((a,b)=>(b.d+b.time).localeCompare(a.d+a.time)).slice(0,8);
+ return`<h1>Семья</h1><p class="sub">Один план на всех. Отметки подписаны, поэтому видно, кто уже покормил и дал лекарство.</p>
+ <div class="cols"><div><h2>Кто что сделал</h2>${feed.map(x=>`<div class="row"><div class="t"><small>${fd(x.d)}, ${x.time} · ${esc(mem(x.by))} · ${esc(P(x.pet).name)}</small><b style="font-weight:400">${esc(x.text)}</b></div></div>`).join('')||'<p class="empty">Пока пусто.</p>'}</div>
+ <div><h2>Участники</h2>${S.members.map(m=>`<div class="row"><div class="t"><b>${esc(m.name)}</b><small>${esc(m.role)}</small></div>${m.id===S.actor?'<span class="tag today">вы сейчас</span>':`<button class="btn o" data-actor="${m.id}">Войти как</button>`}</div>`).join('')}
+ <div class="bar" style="margin-top:14px"><button class="btn" data-act="invite">Пригласить</button></div></div></div>`}
+
+/* ---------- каркас ---------- */
+const V={today:vToday,check:vCheck,trip:vTrip,ai:vAi,plan:vPlan,journal:vJournal,history:vHistory,pets:vPets,family:vFamily};
+function render(){
+ frame();tabbar();const mn=$('#main');
+ if(!S){mn.innerHTML=`<div class="welcome"><h1>К врачу — с готовой историей</h1><p class="sub">LATORA хранит ветпаспорт, напоминает о кормлении, обработках и прививках и собирает сводку для ветеринара. Ухаживайте за питомцем вместе с близкими по одному плану.</p><button class="btn" data-act="addpet">Добавить питомца</button><button class="btn o" data-act="demo">Посмотреть на примере</button></div>`;return}
+ if(!V[tab]||(helper()&&tab!=='today'&&tab!=='journal'))tab='today';
+ mn.innerHTML=V[tab]();
+ if(tab==='history'&&plus()){updHist();$('#hd').onchange=updHist;$('#hq').oninput=updHist}
+ if(tab==='trip'){const tf=$('#tripf');if(tf)tf.onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(tf));if(!f.date)return;const id=uid();S.trips=S.trips||[];S.trips.push({id,pet:f.pet,dest:f.dest,date:f.date,back:f.back&&f.back>f.date?f.back:'',tr:f.tr,owner:f.owner,pack:{},need:[]});tripSel=id;tripNew=false;tripView='prep';track('trip',DEST[f.dest].n);save();render();$('#main').scrollTop=0}}
+ if(tab==='ai'){$('#askf').onsubmit=e=>{e.preventDefault();const q=$('#askq').value.trim();if(q)ask(q)}}
+ const di=$('#docin');if(di)di.onchange=()=>{[...di.files].forEach(f=>P(petSel).docs.unshift({id:uid(),name:f.name,d:TODAY}));save();render();toast('Документ добавлен')};
+ const ph=$('#photo');if(ph)ph.onchange=()=>{const f=ph.files[0];if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=240;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,240,240);P(petSel).photo=c.toDataURL('image/jpeg',.8);URL.revokeObjectURL(im.src);save();render()};im.src=URL.createObjectURL(f)};
+}
+function go(t){tab=t;if(location.hash!=='#'+t)history.replaceState(null,'','#'+t);render();$('#main').scrollTop=0}
+
+/* ---------- окна ---------- */
+function modal(title,body,onok,ok='Сохранить'){
+ $('#modal').innerHTML=`<h3>${title}<button class="mini" data-x aria-label="Закрыть">✕</button></h3><form id="mf">${body}${onok?`<button class="btn w" type="submit">${ok}</button>`:''}</form>`;
+ $('#modbg').classList.add('on');
+ $('#mf').onsubmit=e=>{e.preventDefault();if(!onok)return;const f=Object.fromEntries(new FormData(e.target));if(onok(f)!==false){close();save();render()}};
+ const fi=$('#modal input:not([type=radio]),#modal select,#modal textarea');if(fi)fi.focus()}
+const close=()=>$('#modbg').classList.remove('on');
+const F=(n,l,t='text',v='',x='')=>`<label class="f">${l}<input name="${n}" type="${t}" value="${esc(v)}" ${x}></label>`;
+const SEL=(n,l,o,v)=>`<label class="f">${l}<select name="${n}">${o.map(([a,b])=>`<option value="${esc(a)}" ${String(a)===String(v)?'selected':''}>${esc(b)}</option>`).join('')}</select></label>`;
+const petOpts=()=>S.pets.map(p=>[p.id,p.name]);
+const curPet=()=>petF!=='all'?petF:(petSel||S.pets[0].id);
+
+function paywall(why){
+ track('paywall',why||'кнопка тарифа');
+ modal('LATORA Плюс',`${why?`<p class="sub" style="margin:0">${why}</p>`:''}
+ <div class="plans"><label class="plan"><input type="radio" name="plan" value="month">Месяц<b>199 ₽</b>в месяц</label><label class="plan"><input type="radio" name="plan" value="year" checked>Год<b>1 490 ₽</b>124 ₽ в месяц, выгоднее на 38%</label></div>
+ <ul style="margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:15px"><li>История к визиту</li><li>Семья до 4 человек</li><li>До 5 питомцев</li><li>ИИ-помощник без ограничений</li></ul>`,
+ f=>{track('pay',f.plan==='year'?'год':'месяц');contact(f.plan);return false},'Оформить Плюс')}
+function contact(plan){
+ modal('Спасибо, что выбрали Плюс',`<p class="sub" style="margin:0 0 14px">Мы ещё запускаемся, и оплата пока не принимается. Оставьте контакт — сообщим о запуске и подарим 2 месяца Плюса. А пока Плюс включён на 14 дней бесплатно.</p>`+F('c','Почта, телефон или Telegram','text','','required maxlength="80"'),
+ f=>{T.contacts.push({c:f.c.trim(),plan:plan==='year'?'год':'месяц'});track('contact',plan);S.plan='trial';S.until=add(TODAY,14);toast('Готово: Плюс на 14 дней')},'Оставить контакт');
+ $('#mf').insertAdjacentHTML('beforeend','<button class="mini" type="button" data-act="skipc" style="width:100%">Не сейчас</button>')}
+
+function petForm(p,isNew){
+ modal(isNew?'Новый питомец':'Профиль питомца',F('name','Кличка','text',p.name||'','required maxlength="24"')+`<div class="two">${SEL('sp','Вид',[['cat','Кошка'],['dog','Собака']],p.sp||'cat')}${F('breed','Порода','text',p.breed||'')}${F('birth','Дата рождения','date',p.birth||'',`max="${TODAY}"`)}${F('sex','Пол','text',p.sex||'')}${F('weight','Вес, кг','number','','step="0.1" min="0.1"'+(isNew?'':' placeholder="если изменился"'))}${F('chip','Номер чипа','text',p.chip||'')}</div>`+F('allergy','Аллергии','text',p.allergy||'')+F('food','Рацион','text',p.food||'')+`<div class="two">${F('phone','Телефон для экстренной карточки','tel',p.phone||'')}${F('clinic','Ваша клиника','text',p.clinic||'')}</div>`,
+ f=>{if(!f.name.trim())return false;const d={name:f.name.trim(),sp:f.sp,breed:f.breed.trim(),birth:f.birth,sex:f.sex.trim(),chip:f.chip.trim(),allergy:f.allergy.trim(),food:f.food.trim(),phone:(f.phone||'').trim(),clinic:(f.clinic||'').trim()};
+  if(isNew){const id=uid();if(!S)S={v:1,plan:'free',until:null,actor:'m1',members:[{id:'m1',name:'Я',role:'Владелец'}],pets:[],tasks:[],log:[],meds:[],q:{},chat:[],ai:{d:TODAY,n:0}};
+   S.pets.push({id,...d,weights:f.weight?[{d:TODAY,v:+f.weight}]:[],vacs:[],docs:[]});S.tasks.push(...starter(id,f.sp));petSel=id;tab='today';track('onboard','новый питомец');toast('Готово: стартовый план ухода создан')}
+  else{Object.assign(p,d);if(f.weight)p.weights.push({d:TODAY,v:+f.weight})}})}
+
+function aiFill(){
+ if(!plus()){paywall('Подбор плана с ИИ учитывает вид, возраст и породу питомца.');return}
+ const p=P(curPet());const have=S.tasks.filter(t=>t.pet===p.id).map(t=>t.title.toLowerCase());
+ const old=diff(TODAY,p.birth||TODAY)>365*7;
+ const sug=[['Глистогонка',90],['Обработка от блох и клещей',30],['Ежегодная вакцинация',365],['Осмотр зубов у ветеринара',180],[p.sp==='dog'?'Чистка ушей':'Чистка ушей',14],[p.sp==='dog'?'Стрижка когтей':'Стрижка когтей',p.sp==='dog'?30:14],...(old?[['Анализ крови (возраст 7+)',180]]:[]),...(p.sp==='cat'?[['Мальт-паста от комков шерсти',7]]:[['Расчёсывание',2]])].filter(s=>!have.includes(s[0].toLowerCase()));
+ if(!sug.length)return toast('В плане уже есть всё основное');
+ modal('Подбор плана: '+esc(p.name),`<p class="sub" style="margin:0 0 10px">${p.sp==='dog'?'Собака':'Кошка'}, ${esc(p.breed||'')}, ${age(p.birth)}. Отметьте, что добавить — сроки потом можно поменять.</p>`+sug.map(([t,r],i)=>`<label class="row" style="cursor:pointer"><input type="checkbox" name="s${i}" checked style="width:20px;height:20px"><span class="t"><b>${esc(t)}</b><small>${REP[r]}</small></span></label>`).join('')+'<p class="sub" style="font-size:13px;margin:10px 0">Это общие рекомендации. Интервалы обработок и прививок уточняйте у своего врача.</p>',
+ f=>{let n=0;sug.forEach(([t,r],i)=>{if(f['s'+i]){S.tasks.push({id:uid(),pet:p.id,title:t,date:add(TODAY,r>2?7:1),repeat:r});n++}});track('aifill',n+' дел');toast('Добавлено: '+n)},'Добавить в план')}
+
+const A={
+ demo(){S=demo();petF='all';track('onboard','пример');go('today');toast('Открыт пример: Анна, Рекс и Муся')},
+ addpet(){if(S&&!plus()&&S.pets.length>=1){paywall('В базовом тарифе — один питомец. В Плюсе до пяти.');return}if(S&&S.pets.length>=5)return toast('Не больше 5 питомцев');petForm({},true)},
+ editpet(){petForm(P(petSel),false)},
+ paywall:()=>paywall(),skipc(){close();track('contact_skip');S.plan='trial';S.until=add(TODAY,14);save();render()},
+ aifill:aiFill,
+ more(){modal('Ещё',`<div class="more">${NAV.filter(([k])=>MORE.includes(k)).map(([k,t,p])=>`<button class="mi" data-tab="${k}">${t}${p&&!plus()?'<span class="tag plus">Плюс</span>':''}</button>`).join('')}<button class="mi" data-act="testp">Сценарий теста</button>${!standalone()&&deferredInstall?'<button class="mi" data-act="install">Установить на телефон</button>':''}</div>`,null)},
+ testp(){close();tp.classList.add('on');renderT()},
+ install(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.then(r=>{track('install',r.outcome);deferredInstall=null;render()}).catch(()=>{})},
+ insthide(){try{localStorage.setItem('latora-inst-hide','1')}catch(e){}render()},
+ tripnew(){tripNew=true;tripView='prep';render()},
+ iceen(){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);navigator.clipboard.writeText(iceEn(P(t.pet))).then(()=>toast('Скопировано'),()=>toast('Не удалось скопировать'))},
+ tripskip(){close();track('trip_skip')},
+ tripadd(){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);const r=tripCalc(t);r.tl.filter(x=>x[0]>=TODAY).forEach(x=>S.tasks.push({id:uid(),pet:t.pet,title:x[1],date:x[0],repeat:0,kind:'trip'}));t.added=true;save();render();toast('Даты поездки добавлены в план')},
+ concierge(){modal('Заявка на план поездки',`<p class="sub" style="margin:0 0 12px">Опишите поездку: куда, когда, сколько животных, есть ли транзит. Ответим за 24 часа.</p><label class="f">Поездка<textarea name="q" rows="3" required></textarea></label>`+F('c','Почта, телефон или Telegram','text','','required maxlength="80"'),f=>{T.qs.push('[консьерж] '+f.q.trim());T.contacts.push({c:f.c.trim(),plan:'консьерж'});track('concierge');toast('Заявка принята — ответим за 24 часа')},'Отправить')},
+ assess(){if(!ck.sym.length)return;ck.res=assess();track('triage',['','наблюдать','к врачу','срочно'][ck.res.l]);render();const u=$('.urg');if(u&&innerWidth<=860)u.scrollIntoView({block:'start',behavior:'smooth'})},
+ ckreset(){ck={pet:ck.pet,sym:[],dur:'today',worse:false,res:null};render()},
+ cklog(){const t=ck.sym.map(id=>SYM.find(x=>x[0]===id)[1].toLowerCase()).join(', ');S.log.push({id:uid(),pet:ck.pet,d:TODAY,time:now(),t:'Симптом',text:t[0].toUpperCase()+t.slice(1)+'; '+DUR[ck.dur]+(ck.worse?', хуже':''),by:S.actor});track('log','Симптом');save();ck={pet:ck.pet,sym:[],dur:'today',worse:false,res:null};go('journal');toast('Записано в журнал')},
+ ice(){const p=P(ck.pet||petSel||S.pets[0].id);modal('Экстренная карточка',`<pre class="hist">${esc(iceText(p))}</pre>`,null)},
+ icecopy(){const t=iceText(P(petSel));navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),()=>toast('Не удалось скопировать'))},
+ helperout(){S.actor=S.members[0].id;save();go('today');toast('Вы снова '+mem(S.actor))},
+ copy(){const t=$('#hist').textContent;track('hist',P(histPet).name);
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Скопировано — вставьте в чат клиники'),()=>sel());else sel();
+  function sel(){const r=document.createRange();r.selectNodeContents($('#hist'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Текст выделен — скопируйте вручную')}},
+ addlog(){modal('Новая запись',`<div class="two">${SEL('pet','Питомец',petOpts(),curPet())}${SEL('t','Тип',LOGT.map(t=>[t,t]),'Симптом')}</div>`+F('d','Дата','date',TODAY,`max="${TODAY}"`)+`<label class="f">Что заметили<textarea name="text" rows="3" required placeholder="Например: чешет ухо, второй день"></textarea></label>`,
+  f=>{if(!f.text.trim())return false;S.log.push({id:uid(),pet:f.pet,d:f.d||TODAY,time:now(),t:f.t,text:f.text.trim(),by:S.actor});track('log',f.t);toast('Записано в журнал')})},
+ addweight(){modal('Вес',SEL('pet','Питомец',petOpts(),curPet())+F('v','Вес, кг','number','','step="0.1" min="0.1" required')+F('d','Дата','date',TODAY,`max="${TODAY}"`),f=>{P(f.pet).weights.push({d:f.d||TODAY,v:+f.v});toast('Вес сохранён')})},
+ addtask(){modal('Новое дело',`<div class="two">${SEL('pet','Питомец',petOpts(),curPet())}${SEL('repeat','Повтор',Object.entries(REP),30)}</div>`+F('title','Что сделать','text','','required placeholder="Например: обработка от клещей"')+`<div class="two">${F('date','Начиная с','date',TODAY)}${F('time','Время (необязательно)','time','')}</div>`+SEL('vac','Это прививка?',[['','Нет'],['1','Да, записать в ветпаспорт после отметки']],''),
+  f=>{if(!f.title.trim())return false;S.tasks.push({id:uid(),pet:f.pet,title:f.title.trim(),date:f.date||TODAY,time:f.time||'',repeat:+f.repeat,vac:!!f.vac});toast('Добавлено в план')})},
+ addvac(){modal('Прививка',F('name','Вакцина','text','','required placeholder="Комплексная, бешенство…"')+`<div class="two">${F('d','Дата','date',TODAY,`max="${TODAY}"`)}${SEL('m','Действует',[[12,'1 год'],[36,'3 года']],12)}</div>`,
+  f=>{const n=new Date(f.d+'T12:00');n.setMonth(n.getMonth()+ +f.m);P(petSel).vacs.unshift({id:uid(),name:f.name.trim(),d:f.d,next:iso(n)});toast('Прививка внесена')})},
+ invite(){if(S.members.length>=4)return toast('В семье уже 4 человека');const code='LAT-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  modal('Пригласить в семью',`<p class="sub" style="margin:0 0 12px">Отправьте код близкому — он введёт его при входе. В прототипе участник добавляется сразу.</p><div class="card" style="text-align:center;font-size:30px;font-weight:700;letter-spacing:.08em;margin-bottom:14px">${code}</div>`+F('name','Имя участника','text','','required maxlength="20"')+SEL('kind','Доступ',[['family','Член семьи — видит всё'],['helper','Помощник или догситтер — только дела и журнал']],'family'),
+  f=>{if(!f.name.trim())return false;S.members.push({id:uid(),name:f.name.trim(),role:f.kind==='helper'?'Помощник: дела и журнал':'Член семьи',kind:f.kind});track('invite');toast(f.name.trim()+' теперь в семье')},'Добавить')}
+};
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.x!==undefined)return close();
+ if(d.act&&A[d.act])return A[d.act]();
+ if(d.tab){close();return go(d.tab)}
+ if(d.pf){petF=d.pf;return render()}
+ if(d.lf){logF=d.lf;return render()}
+ if(d.cv){calView=d.cv;return render()}
+ if(d.cm){calM.m+= +d.cm;if(calM.m<0){calM.m=11;calM.y--}if(calM.m>11){calM.m=0;calM.y++}return render()}
+ if(d.hp){histPet=d.hp;return render()}
+ if(d.ps){petSel=d.ps;return render()}
+ if(d.pre){const[k,id]=d.pre.split('|');return ask(b.textContent,k,id)}
+ if(d.trip){tripSel=d.trip;tripNew=false;tripView='prep';return render()}
+ if(d.tv){tripView=d.tv;return render()}
+ if(d.pk){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);t.pack=t.pack||{};t.pack[d.pk]=!t.pack[d.pk];if(t.pack[d.pk]&&!T.ev.some(e=>e.n==='trip_pack'))track('trip_pack');save();return render()}
+ if(d.need){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);t.need=t.need||[];const on=!t.need.includes(d.need);t.need=on?[...t.need,d.need]:t.need.filter(x=>x!==d.need);if(on)track('trip_need',b.textContent);save();return render()}
+ if(d.trippay)return tripPay(d.trippay);
+ if(d.sym){ck.sym=ck.sym.includes(d.sym)?ck.sym.filter(x=>x!==d.sym):[...ck.sym,d.sym];ck.res=null;return render()}
+ if(d.dur){ck.dur=d.dur;ck.res=null;return render()}
+ if(d.worse!==undefined){ck.worse=!ck.worse;ck.res=null;return render()}
+ if(d.ckp){ck.pet=d.ckp;ck.res=null;return render()}
+ if(d.actor){S.actor=d.actor;save();render();return toast('Теперь вы — '+mem(S.actor))}
+ if(d.done){const t=S.tasks.find(x=>x.id===d.done);if(!t)return;
+  S.log.push({id:uid(),pet:t.pet,d:TODAY,time:now(),t:'Уход',text:'Выполнено: '+t.title+(t.time?' ('+t.time+')':''),by:S.actor});
+  if(t.vac){const n=new Date(TODAY+'T12:00');n.setFullYear(n.getFullYear()+1);P(t.pet).vacs.unshift({id:uid(),name:t.title,d:TODAY,next:iso(n)})}
+  if(t.repeat){const k=Math.max(1,Math.ceil((diff(TODAY,t.date)+1)/t.repeat));t.date=add(t.date,k*t.repeat);toast(t.repeat===1?'Отмечено. Близкие увидят, что уже сделано':'Готово. В следующий раз — '+fd(t.date))}else{S.tasks=S.tasks.filter(x=>x!==t);toast('Готово')}
+  track('done',t.title);save();return render()}
+ if(d.dose){const[id,dd,i]=d.dose.split('|');const m=S.meds.find(x=>x.id===id);const k=dd+'|'+i;
+  if(m.marks[k]){if(m.marks[k]!==S.actor)return toast('Уже дал(а) '+mem(m.marks[k])+' — второй раз не нужно');delete m.marks[k]}else{m.marks[k]=S.actor;track('done',m.name);toast('Приём отмечен')}
+  save();return render()}
+ if(d.deltask){S.tasks=S.tasks.filter(x=>x.id!==d.deltask);save();return render()}
+ if(d.dellog){S.log=S.log.filter(x=>x.id!==d.dellog);save();return render()}
+ if(d.deldoc){P(petSel).docs=P(petSel).docs.filter(x=>x.id!==d.deldoc);save();return render()}
+});
+$('#modbg').addEventListener('click',e=>{if(e.target.id==='modbg')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();tp.classList.remove('on')}});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(V[h]&&h!==tab&&S){tab=h;render()}});
+
+/* ---------- панель модератора теста ---------- */
+const tp=$('#tpanel');
+const TASKS=[['onboard','Начать: добавить питомца или открыть пример'],['done','Отметить, что дело на сегодня сделано'],['log','Записать наблюдение в журнал'],['hist','Собрать историю к визиту и скопировать'],['invite','Пригласить близкого в семью'],['ai','Задать вопрос ИИ-помощнику'],['triage','Оценить срочность симптома'],['trip','Собрать план поездки']];
+const sec=ms=>{const s=Math.round(ms/1000);return s<60?s+' с':Math.floor(s/60)+' мин '+(s%60)+' с'};
+function stats(){const f=n=>T.ev.find(e=>e.n===n);const c=n=>T.ev.filter(e=>e.n===n).length;return{f,c}}
+function renderT(){const{f,c}=stats();
+ tp.innerHTML=`<h4>Сценарий юзабилити-теста</h4><p style="margin:0 0 8px;color:var(--mut)">Для модератора. Попросите респондента выполнить задания, не подсказывайте. Время считается от начала сессии.</p>
+ ${TASKS.map(([k,t],i)=>{const e=f(k);return`<div class="tl"><span class="${e?'ok':''}">${e?'✓':i+1+'.'}</span><span>${t}</span><span>${e?sec(e.ms):'—'}</span></div>`}).join('')}
+ <h4 style="margin-top:14px">Сигналы спроса</h4>
+ <div class="tl"><span>Открыл предложение Плюс</span><span>${c('paywall')}</span></div>
+ <div class="tl"><span>Нажал «Оформить Плюс»</span><span>${c('pay')}${c('pay')?' ('+T.ev.filter(e=>e.n==='pay').map(e=>e.meta).join(', ')+')':''}</span></div>
+ <div class="tl"><span>Оставил контакт</span><span>${T.contacts.length}</span></div>
+ <div class="tl"><span>Вопросов ИИ-помощнику</span><span>${c('ai')}</span></div>
+ <div class="tl"><span>Поездка: хочет платный план</span><span>${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}</span></div>
+ <div class="tl"><span>Заявки консьержу</span><span>${c('concierge')}</span></div>
+ <div class="tl"><span>Поездка: что ещё нужно</span><span>${c('trip_need')?T.ev.filter(e=>e.n==='trip_need').map(e=>esc(e.meta)).join('; '):'—'}</span></div>
+ ${T.qs.length?`<p style="margin:8px 0 0"><b>Свои вопросы:</b><br>${T.qs.map(esc).join('<br>')}</p>`:''}
+ <div class="bar" style="margin-top:14px"><button class="btn" id="tcopy">Скопировать результаты</button><button class="btn o" id="treset">Новый респондент</button></div>`;
+ $('#tcopy').onclick=()=>{const{f,c}=stats();const txt=['LATORA, юзабилити-тест · '+new Date().toLocaleString('ru-RU'),...TASKS.map(([k,t])=>{const e=f(k);return`${t}: ${e?'да, '+sec(e.ms):'нет'}`}),`Открыл Плюс: ${c('paywall')}; нажал «Оформить»: ${c('pay')}; контакт: ${T.contacts.map(x=>x.c+' ('+x.plan+')').join(', ')||'нет'}`,`Поездка: план — ${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}, консьерж — ${c('concierge')}; что ещё нужно — ${T.ev.filter(e=>e.n==='trip_need').map(e=>e.meta).join('; ')||'—'}`,`Вопросы ИИ: ${c('ai')}${T.qs.length?' — '+T.qs.join(' | '):''}`].join('\n');
+  navigator.clipboard.writeText(txt).then(()=>toast('Результаты скопированы'),()=>toast('Не удалось скопировать'))};
+ $('#treset').onclick=()=>{T={start:Date.now(),ev:[],contacts:[],qs:[]};saveT();S=null;try{localStorage.removeItem(KEY)}catch(e){}tab='today';petF='all';tp.classList.remove('on');history.replaceState(null,'','#today');render();toast('Сессия начата заново')};
+}
+$('#tbtn').onclick=()=>{tp.classList.toggle('on');if(tp.classList.contains('on'))renderT()};
+
+const h0=location.hash.slice(1);if(V[h0])tab=h0;
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|claudeusercontent/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+render();
+}
+</script>
+</body>
+</html>
