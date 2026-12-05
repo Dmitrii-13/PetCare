@@ -1,6 +1,6 @@
 {
-  "name": "LATORA — забота о питомце",
-  "short_name": "LATORA",
+  "name": "PetCare — забота о питомце",
+  "short_name": "PetCare",
   "description": "План ухода, история к визиту, симптомы и поездки с питомцем",
   "lang": "ru",
   "start_url": "./index.html#today",

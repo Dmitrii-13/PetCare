@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="LATORA">
+<meta name="apple-mobile-web-app-title" content="PetCare">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>LATORA · веб-прототип</title>
+<title>PetCare · веб-прототип</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: спокойный, бытовой, без тревоги — дневник заботы о питомце
    IDEA: домашняя записная книжка владельца, которая сама помнит сроки и собирает историю для врача
    PICTURE: само приложение — сайдбар, список дел, календарь, сводка к визиту
-   COLOUR and TYPE: как в презентациях LATORA — кремовая бумага, тёмно-зелёные заголовки Playfair Display, золотые цифры; текст Golos Text
+   COLOUR and TYPE: как в презентациях PetCare — кремовая бумага, тёмно-зелёные заголовки Playfair Display, золотые цифры; текст Golos Text
    LAYOUT: шапка, слева меню, справа рабочая область; на узком экране меню уходит в горизонтальную ленту */
 :root{color-scheme:light dark;
 --bg:light-dark(#ece3d4,#111814);--panel:light-dark(#f8f3ea,#18211c);--ink:light-dark(#2a2722,#ebe5d8);--hd:light-dark(#1f3d33,#e9e2d2);--mut:light-dark(#6c675e,#a8a294);--sub:light-dark(#557767,#94b8a7);
@@ -32,7 +32,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--g);outline-offset:2px}
 .shell{max-width:1240px;margin:16px auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;min-height:calc(100vh - 32px);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 header{display:flex;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line)}
-.logo{font-weight:400;letter-spacing:.26em;font-size:22px;color:var(--hd)}
+.logo{font-family:var(--serif);font-weight:700;letter-spacing:.01em;font-size:25px;color:var(--hd)}
 .hr{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 .who{color:var(--mut);font-size:15px}
 .pill{border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut);min-height:32px}
@@ -160,7 +160,7 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
 </head>
 <body>
 <div class="shell">
- <header><span class="logo">LATORA</span><div class="hr" id="hr"></div></header>
+ <header><span class="logo">PetCare</span><div class="hr" id="hr"></div></header>
  <div class="body"><aside id="nav"></aside><main id="main"></main></div>
 </div>
 <div class="modbg" id="modbg"><div class="modal" id="modal"></div></div>
@@ -171,7 +171,7 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
 
 <script>
 {
-const KEY='latora-web-v1',TKEY='latora-web-test-v1';
+const KEY='petcare-web-v1',TKEY='petcare-web-test-v1';
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -470,8 +470,8 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 function instCard(){
- if(standalone()||innerWidth>760)return'';try{if(localStorage.getItem('latora-inst-hide'))return''}catch(e){}
- return`<div class="inst"><div class="t"><b>Установите LATORA на телефон</b><small>${deferredInstall?'Приложение появится на главном экране и будет работать без интернета.':isIOS()?'В Safari нажмите «Поделиться», затем «На экран «Домой»».':'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».'}</small>${deferredInstall?'<div style="margin-top:10px"><button class="btn" data-act="install">Установить</button></div>':''}</div><button class="mini" data-act="insthide" aria-label="Скрыть">✕</button></div>`}
+ if(standalone()||innerWidth>760)return'';try{if(localStorage.getItem('petcare-inst-hide'))return''}catch(e){}
+ return`<div class="inst"><div class="t"><b>Установите PetCare на телефон</b><small>${deferredInstall?'Приложение появится на главном экране и будет работать без интернета.':isIOS()?'В Safari нажмите «Поделиться», затем «На экран «Домой»».':'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».'}</small>${deferredInstall?'<div style="margin-top:10px"><button class="btn" data-act="install">Установить</button></div>':''}</div><button class="mini" data-act="insthide" aria-label="Скрыть">✕</button></div>`}
 function tabbar(){
  const tb=$('#tabbar');if(!S){tb.innerHTML='';return}
  const items=helper()?TB.filter(([k])=>k==='today'||k==='journal'):TB;
@@ -565,7 +565,7 @@ function vFamily(){
 const V={today:vToday,check:vCheck,trip:vTrip,ai:vAi,plan:vPlan,journal:vJournal,history:vHistory,pets:vPets,family:vFamily};
 function render(){
  frame();tabbar();const mn=$('#main');
- if(!S){mn.innerHTML=`<div class="welcome"><h1>К врачу — с готовой историей</h1><p class="sub">LATORA хранит ветпаспорт, напоминает о кормлении, обработках и прививках и собирает сводку для ветеринара. Ухаживайте за питомцем вместе с близкими по одному плану.</p><button class="btn" data-act="addpet">Добавить питомца</button><button class="btn o" data-act="demo">Посмотреть на примере</button></div>`;return}
+ if(!S){mn.innerHTML=`<div class="welcome"><h1>К врачу — с готовой историей</h1><p class="sub">PetCare хранит ветпаспорт, напоминает о кормлении, обработках и прививках и собирает сводку для ветеринара. Ухаживайте за питомцем вместе с близкими по одному плану.</p><button class="btn" data-act="addpet">Добавить питомца</button><button class="btn o" data-act="demo">Посмотреть на примере</button></div>`;return}
  if(!V[tab]||(helper()&&tab!=='today'&&tab!=='journal'))tab='today';
  mn.innerHTML=V[tab]();
  if(tab==='history'&&plus()){updHist();$('#hd').onchange=updHist;$('#hq').oninput=updHist}
@@ -590,7 +590,7 @@ const curPet=()=>petF!=='all'?petF:(petSel||S.pets[0].id);
 
 function paywall(why){
  track('paywall',why||'кнопка тарифа');
- modal('LATORA Плюс',`${why?`<p class="sub" style="margin:0">${why}</p>`:''}
+ modal('PetCare Плюс',`${why?`<p class="sub" style="margin:0">${why}</p>`:''}
  <div class="plans"><label class="plan"><input type="radio" name="plan" value="month">Месяц<b>199 ₽</b>в месяц</label><label class="plan"><input type="radio" name="plan" value="year" checked>Год<b>1 490 ₽</b>124 ₽ в месяц, выгоднее на 38%</label></div>
  <ul style="margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:15px"><li>История к визиту</li><li>Семья до 4 человек</li><li>До 5 питомцев</li><li>ИИ-помощник без ограничений</li></ul>`,
  f=>{track('pay',f.plan==='year'?'год':'месяц');contact(f.plan);return false},'Оформить Плюс')}
@@ -624,7 +624,7 @@ const A={
  more(){modal('Ещё',`<div class="more">${NAV.filter(([k])=>MORE.includes(k)).map(([k,t,p])=>`<button class="mi" data-tab="${k}">${t}${p&&!plus()?'<span class="tag plus">Плюс</span>':''}</button>`).join('')}<button class="mi" data-act="testp">Сценарий теста</button>${!standalone()&&deferredInstall?'<button class="mi" data-act="install">Установить на телефон</button>':''}</div>`,null)},
  testp(){close();tp.classList.add('on');renderT()},
  install(){if(!deferredInstall)return;deferredInstall.prompt();deferredInstall.userChoice.then(r=>{track('install',r.outcome);deferredInstall=null;render()}).catch(()=>{})},
- insthide(){try{localStorage.setItem('latora-inst-hide','1')}catch(e){}render()},
+ insthide(){try{localStorage.setItem('petcare-inst-hide','1')}catch(e){}render()},
  tripnew(){tripNew=true;tripView='prep';render()},
  iceen(){const t=S.trips.find(x=>x.id===tripSel)||S.trips.at(-1);navigator.clipboard.writeText(iceEn(P(t.pet))).then(()=>toast('Скопировано'),()=>toast('Не удалось скопировать'))},
  tripskip(){close();track('trip_skip')},
@@ -707,7 +707,7 @@ function renderT(){const{f,c}=stats();
  <div class="tl"><span>Поездка: что ещё нужно</span><span>${c('trip_need')?T.ev.filter(e=>e.n==='trip_need').map(e=>esc(e.meta)).join('; '):'—'}</span></div>
  ${T.qs.length?`<p style="margin:8px 0 0"><b>Свои вопросы:</b><br>${T.qs.map(esc).join('<br>')}</p>`:''}
  <div class="bar" style="margin-top:14px"><button class="btn" id="tcopy">Скопировать результаты</button><button class="btn o" id="treset">Новый респондент</button></div>`;
- $('#tcopy').onclick=()=>{const{f,c}=stats();const txt=['LATORA, юзабилити-тест · '+new Date().toLocaleString('ru-RU'),...TASKS.map(([k,t])=>{const e=f(k);return`${t}: ${e?'да, '+sec(e.ms):'нет'}`}),`Открыл Плюс: ${c('paywall')}; нажал «Оформить»: ${c('pay')}; контакт: ${T.contacts.map(x=>x.c+' ('+x.plan+')').join(', ')||'нет'}`,`Поездка: план — ${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}, консьерж — ${c('concierge')}; что ещё нужно — ${T.ev.filter(e=>e.n==='trip_need').map(e=>e.meta).join('; ')||'—'}`,`Вопросы ИИ: ${c('ai')}${T.qs.length?' — '+T.qs.join(' | '):''}`].join('\n');
+ $('#tcopy').onclick=()=>{const{f,c}=stats();const txt=['PetCare, юзабилити-тест · '+new Date().toLocaleString('ru-RU'),...TASKS.map(([k,t])=>{const e=f(k);return`${t}: ${e?'да, '+sec(e.ms):'нет'}`}),`Открыл Плюс: ${c('paywall')}; нажал «Оформить»: ${c('pay')}; контакт: ${T.contacts.map(x=>x.c+' ('+x.plan+')').join(', ')||'нет'}`,`Поездка: план — ${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}, консьерж — ${c('concierge')}; что ещё нужно — ${T.ev.filter(e=>e.n==='trip_need').map(e=>e.meta).join('; ')||'—'}`,`Вопросы ИИ: ${c('ai')}${T.qs.length?' — '+T.qs.join(' | '):''}`].join('\n');
   navigator.clipboard.writeText(txt).then(()=>toast('Результаты скопированы'),()=>toast('Не удалось скопировать'))};
  $('#treset').onclick=()=>{T={start:Date.now(),ev:[],contacts:[],qs:[]};saveT();S=null;try{localStorage.removeItem(KEY)}catch(e){}tab='today';petF='all';tp.classList.remove('on');history.replaceState(null,'','#today');render();toast('Сессия начата заново')};
 }
