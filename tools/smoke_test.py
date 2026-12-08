@@ -42,6 +42,11 @@ def main():
         page.evaluate("localStorage.clear()")
         page.reload()
         page.click("text=Посмотреть на примере")
+        if page.locator("aside [data-tab=check]").count():
+            errors.append("desktop: пример открылся без согласия на обработку данных")
+        page.check("#consf [name=terms]")
+        page.check("#consf [name=pd]")
+        page.click("text=Посмотреть на примере")
         page.click(".tick >> nth=0")
         for tab in ["check", "ai", "plan", "journal", "history", "pets", "trip", "family"]:
             page.click(f"aside [data-tab={tab}]")
@@ -56,6 +61,13 @@ def main():
         for view in ["pack", "day", "there", "prep"]:
             page.click(f"[data-tv={view}]")
         page.click("#tbtn")
+        page.click("aside [data-tab=legal]")
+        page.click("#lg-privacy summary")
+        page.click("[data-act=wipe]")
+        page.click("#mf button[type=submit]")
+        page.wait_for_timeout(100)
+        if not page.locator("#consf").count():
+            errors.append("desktop: после удаления данных не вернулся экран согласия")
 
         phone = browser.new_context(**{k: v for k, v in p.devices["iPhone 13"].items() if k != "default_browser_type"})
         m = phone.new_page()
@@ -63,7 +75,11 @@ def main():
         m.goto(url)
         m.evaluate("localStorage.clear()")
         m.reload()
+        m.check("#consf [name=terms]")
+        m.check("#consf [name=pd]")
         m.click("text=Посмотреть на примере")
+        m.click(".tabbar [data-act=more]")
+        m.click(".more [data-tab=legal]")
         m.click(".tabbar [data-act=more]")
         m.click(".more [data-tab=trip]")
         width = m.evaluate("document.documentElement.scrollWidth")
