@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PetCare">
+<meta name="apple-mobile-web-app-title" content="Питомец">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>PetCare · веб-прототип</title>
+<title>Уход за питомцем · веб-прототип</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: спокойный, бытовой, без тревоги — дневник заботы о питомце
    IDEA: домашняя записная книжка владельца, которая сама помнит сроки и собирает историю для врача
    PICTURE: само приложение — сайдбар, список дел, календарь, сводка к визиту
-   COLOUR and TYPE: как в презентациях PetCare — кремовая бумага, тёмно-зелёные заголовки Playfair Display, золотые цифры; текст Golos Text
+   COLOUR and TYPE: как в презентациях команды — кремовая бумага, тёмно-зелёные заголовки Playfair Display, золотые цифры; текст Golos Text
    LAYOUT: шапка, слева меню, справа рабочая область; на узком экране меню уходит в горизонтальную ленту */
 :root{color-scheme:light dark;
 --bg:light-dark(#ece3d4,#111814);--panel:light-dark(#f8f3ea,#18211c);--ink:light-dark(#2a2722,#ebe5d8);--hd:light-dark(#1f3d33,#e9e2d2);--mut:light-dark(#6c675e,#a8a294);--sub:light-dark(#557767,#94b8a7);
@@ -173,7 +173,7 @@ body.doc .body{grid-template-columns:minmax(0,1fr)}
 </head>
 <body>
 <div class="shell">
- <header><span class="logo">PetCare</span><div class="hr" id="hr"></div></header>
+ <header><span class="logo">Уход за питомцем</span><div class="hr" id="hr"></div></header>
  <div class="body"><aside id="nav"></aside><main id="main"></main></div>
 </div>
 <div class="modbg" id="modbg"><div class="modal" id="modal"></div></div>
@@ -262,7 +262,7 @@ const YM=115002869,YM_META=new Set(['pay','trip_pay','onboard','triage','paywall
 function ymLoad(){if(ymOn||DOC||location.hash.startsWith('#v=')||!(CONS&&CONS.an)||location.protocol!=='https:'||/claude/.test(location.hostname))return;ymOn=true;
  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
  ym(YM,'init',{defer:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});ymTab='';ymPage()}
-function ymPage(){if(!ymOn||DOC)return;const t=S?tab:tab==='legal'?'legal':'welcome';if(t===ymTab)return;ymTab=t;ym(YM,'hit',location.origin+location.pathname+'#'+t,{title:'PetCare'})}
+function ymPage(){if(!ymOn||DOC)return;const t=S?tab:tab==='legal'?'legal':'welcome';if(t===ymTab)return;ymTab=t;ym(YM,'hit',location.origin+location.pathname+'#'+t,{title:'Прототип'})}
 function ymGoal(n,meta){if(!ymOn||DOC)return;ym(YM,'reachGoal',n,YM_META.has(n)&&meta?{v:String(meta)}:undefined)}
 const P=id=>S.pets.find(p=>p.id===id);
 const mem=id=>(S.members.find(m=>m.id===id)||{name:'—'}).name;
@@ -506,7 +506,7 @@ const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matche
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 function instCard(){
  if(standalone()||innerWidth>760)return'';try{if(localStorage.getItem('petcare-inst-hide'))return''}catch(e){}
- return`<div class="inst"><div class="t"><b>Установите PetCare на телефон</b><small>${deferredInstall?'Приложение появится на главном экране и будет работать без интернета.':isIOS()?'В Safari нажмите «Поделиться», затем «На экран «Домой»».':'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».'}</small>${deferredInstall?'<div style="margin-top:10px"><button class="btn" data-act="install">Установить</button></div>':''}</div><button class="mini" data-act="insthide" aria-label="Скрыть">✕</button></div>`}
+ return`<div class="inst"><div class="t"><b>Установите приложение на телефон</b><small>${deferredInstall?'Приложение появится на главном экране и будет работать без интернета.':isIOS()?'В Safari нажмите «Поделиться», затем «На экран «Домой»».':'Откройте меню браузера и выберите «Установить приложение» или «Добавить на главный экран».'}</small>${deferredInstall?'<div style="margin-top:10px"><button class="btn" data-act="install">Установить</button></div>':''}</div><button class="mini" data-act="insthide" aria-label="Скрыть">✕</button></div>`}
 function tabbar(){
  const tb=$('#tabbar');if(!S){tb.innerHTML='';return}
  const items=helper()?TB.filter(([k])=>k==='today'||k==='journal'):TB;
@@ -1838,8 +1838,8 @@ function docText(o){return[`${o.n} — ${o.s==='dog'?'собака':'кошка'
 let DOCO=null;
 function vDoctor(o){
  if(!o)return`<h1>Ссылка не открылась</h1><p class="sub">Похоже, ссылка повреждена или скопирована не целиком. Попросите владельца отправить её ещё раз.</p>`;
- if(o.x<TODAY)return`<h1>Ссылка устарела</h1><p class="sub">История для врача действует 7 дней — до ${fdy(o.x)}. Попросите владельца сформировать новую в PetCare.</p>`;
- return`<h1>${esc(o.n)} — история для ветеринара</h1><p class="sub">Подготовил(а) ${esc(o.o)} в PetCare ${fdy(o.g)} · действует до ${fdy(o.x)}</p><hr class="rule">
+ if(o.x<TODAY)return`<h1>Ссылка устарела</h1><p class="sub">История для врача действует 7 дней — до ${fdy(o.x)}. Попросите владельца сформировать новую в приложении.</p>`;
+ return`<h1>${esc(o.n)} — история для ветеринара</h1><p class="sub">Подготовил(а) ${esc(o.o)} ${fdy(o.g)} · действует до ${fdy(o.x)}</p><hr class="rule">
  <div class="cols"><div><h2>Паспорт</h2><dl class="kv"><dt>Вид, порода</dt><dd>${o.s==='dog'?'Собака':'Кошка'}${o.br?', '+esc(o.br):''}</dd><dt>Пол</dt><dd>${esc(o.sx||'—')}</dd><dt>Возраст</dt><dd>${o.b?age(o.b)+' ('+fdy(o.b)+')':'—'}</dd><dt>Чип</dt><dd>${esc(o.c||'—')}</dd><dt>Аллергии</dt><dd class="${o.a?'allergy':''}">${esc(o.a||'не указаны')}</dd><dt>Питание</dt><dd>${esc(o.f||'—')}</dd><dt>Вес</dt><dd>${o.w.map(w=>fd(w[0])+' — '+String(w[1]).replace('.',',')+' кг').join('<br>')||'—'}</dd></dl>
  <h2>Прививки</h2>${o.vc.map(v=>`<div class="row"><div class="t"><b>${esc(v[0])}</b><small>сделана ${fdy(v[1])}</small></div><span class="tag ${v[2]<TODAY?'late':'today'}">до ${fdy(v[2])}</span></div>`).join('')||'<p class="empty">Нет данных.</p>'}
  ${o.pr.length?`<h2>Профилактика</h2>${o.pr.map(t=>`<div class="row"><div class="t"><b>${esc(t[0])}</b><small>${REP[t[1]]||''}</small></div><span class="tag ${t[2]<TODAY?'late':''}">${t[2]<TODAY?'просрочено с '+fd(t[2]):'следующая '+fd(t[2])}</span></div>`).join('')}`:''}</div>
@@ -1848,10 +1848,10 @@ function vDoctor(o){
  <h2>Вопросы владельца</h2><div class="card">${esc(o.q||'—')}</div>
  ${o.ph||o.cl?`<h2>Связь</h2><p style="margin:0">${o.ph?`${esc(o.o)}: <a href="tel:${esc(o.ph.replace(/[^\d+]/g,''))}">${esc(o.ph)}</a>`:''}${o.ph&&o.cl?'<br>':''}${o.cl?'Клиника владельца: '+esc(o.cl):''}</p>`:''}</div></div>
  <div class="bar noprint" style="margin-top:22px"><button class="btn" data-act="doccopy">Скопировать текстом</button><button class="btn o" data-act="docprint">Распечатать</button></div>
- <p class="sub" style="font-size:13px;margin-top:14px">Сведения внёс владелец, это не медицинский документ. Данные записаны в самой ссылке и не хранятся на сервере PetCare.</p>`}
-async function openDoctor(){DOC=true;document.body.classList.add('doc');document.title='История для ветеринара · PetCare';
+ <p class="sub" style="font-size:13px;margin-top:14px">Сведения внёс владелец, это не медицинский документ. Данные записаны в самой ссылке и не хранятся на сервере приложения.</p>`}
+async function openDoctor(){DOC=true;document.body.classList.add('doc');document.title='История для ветеринара';
  try{DOCO=await unpackVisit(location.hash.slice(3))}catch(e){DOCO=null}
- $('#main').innerHTML=vDoctor(DOCO);if(DOCO&&DOCO.n)document.title=DOCO.n+' — история для ветеринара · PetCare'}
+ $('#main').innerHTML=vDoctor(DOCO);if(DOCO&&DOCO.n)document.title=DOCO.n+' — история для ветеринара'}
 
 
 /* ---------- Юридические условия и согласия ---------- */
@@ -1861,7 +1861,7 @@ const saveCons=()=>{try{localStorage.setItem(LKEY,JSON.stringify(CONS))}catch(e)
 const consented=()=>!!(CONS&&CONS.terms&&CONS.pd);
 const OP='[ИП ФИО], ИНН [ИНН], адрес [адрес], почта [support@…]';
 const LEGAL=[
- ['terms','Пользовательское соглашение',`<p><b>PetCare — справочно-организационный сервис для ухода за кошками и собаками, а не ветеринарная клиника.</b> Он не ставит диагнозы, не назначает лечение и не заменяет осмотр врача.</p>
+ ['terms','Пользовательское соглашение',`<p><b>Приложение — справочно-организационный сервис для ухода за кошками и собаками, а не ветеринарная клиника.</b> Он не ставит диагнозы, не назначает лечение и не заменяет осмотр врача.</p>
 <p><b>1. Стороны.</b> Соглашение заключают ${OP} («мы») и пользователь приложения («вы»). Соглашение — публичная оферта (ст. 437 ГК РФ). Вы принимаете его отметкой при входе или началом использования приложения.</p>
 <p><b>2. Возраст.</b> Приложением пользуются лица от 18 лет. Подростки — только вместе с родителем, который создаёт профиль.</p>
 <p><b>3. Не медицинская помощь.</b> Разбор «Что-то не так?» сообщает примерную срочность по отмеченным признакам и не ставит диагноз. Ответы ИИ-помощника формируются автоматически и могут быть неточными. Планы обработок, сроки прививок, проверка продуктов и требования к поездкам — общие рекомендации; препараты, дозы и интервалы назначает ваш ветеринар. Мы не рассчитываем дозы лекарств.</p>
@@ -1890,7 +1890,7 @@ const LEGAL=[
 <p><b>Сроки:</b> пока есть профиль и 30 дней после удаления; вопросы — 1 год, затем обезличиваем; платёжные документы — 5 лет по закону о бухучёте.</p>
 <p><b>Ваши права:</b> узнать, какие данные мы обрабатываем, исправить, получить копию, удалить профиль и отозвать согласие — кнопками ниже или письмом на [privacy@…]; ответ в течение 10 рабочих дней. Жалобу можно направить в Роскомнадзор.</p>
 <p><b>Защита:</b> шифрование при передаче, разграничение доступа в команде, журнал доступа, резервные копии. Об утечке сообщим Роскомнадзору и вам в сроки, установленные законом.</p>`],
- ['consent','Согласие на обработку персональных данных',`<p>Я, пользователь приложения PetCare, свободно, своей волей и в своём интересе даю согласие ${OP} (оператор) на обработку моих персональных данных:</p>
+ ['consent','Согласие на обработку персональных данных',`<p>Я, пользователь приложения, свободно, своей волей и в своём интересе даю согласие ${OP} (оператор) на обработку моих персональных данных:</p>
 <ol><li><b>Данные:</b> имя; почта или телефон; город; телефон и клиника, если укажу их для экстренной карточки; сведения о моих питомцах и уходе за ними (записи, фото, документы); тексты моих вопросов ИИ-помощнику и консультанту.</li>
 <li><b>Цели:</b> работа приложения — профиль, напоминания, история к визиту и ссылка для врача, семейный доступ, ответы на вопросы; поддержка; оплата подписки.</li>
 <li><b>Действия:</b> сбор, запись, систематизация, хранение, уточнение, использование, передача лицам из Политики (хостинг, платёжный сервис, сервис уведомлений, российский провайдер ИИ-модели), обезличивание, удаление, уничтожение; автоматизированная и неавтоматизированная обработка.</li>
@@ -1904,7 +1904,7 @@ function vLegal(){
  const sub=S&&S.plan!=='free',when=c=>c?new Date(c).toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
  return`<h1>Юридические условия</h1><p class="sub">Редакция от ${LVER}. Черновик для учебного MVP: реквизиты в квадратных скобках заполняются перед запуском.</p><hr class="rule">
  <div class="cols"><div>${legalDocs(LOPEN)}</div><div>
- ${S?`<h2>Подписка</h2><div class="card"><p style="margin:0 0 6px"><b>${S.plan==='plus'?'PetCare Плюс':S.plan==='trial'?'Пробный Плюс до '+fdy(S.until):'Базовый тариф'}</b></p>
+ ${S?`<h2>Подписка</h2><div class="card"><p style="margin:0 0 6px"><b>${S.plan==='plus'?'Подписка Плюс':S.plan==='trial'?'Пробный Плюс до '+fdy(S.until):'Базовый тариф'}</b></p>
  <p class="sub" style="margin:0 0 10px;font-size:15px">${S.auto?'Автопродление включено: '+(S.auto==='year'?'1 490 ₽ в год':'199 ₽ в месяц')+'. Отключить можно в любой момент.':'Автопродление выключено — без вашего согласия ничего не спишется.'}</p>
  ${S.auto?'<button class="btn o" data-act="autooff">Отключить автопродление и удалить карту</button>':''}</div>`:''}
  <h2>Ваши согласия</h2><div class="card" style="font-size:15px"><p style="margin:0 0 4px">Соглашение и возраст 18+: ${when(CONS&&CONS.terms)}</p><p style="margin:0 0 4px">Обработка персональных данных: ${when(CONS&&CONS.pd)}</p><p style="margin:0 0 4px">Новости и предложения: ${CONS&&CONS.news?'да':'нет'} ${CONS?`<button class="mini" data-act="newstoggle">${CONS.news?'Отказаться':'Подписаться'}</button>`:''}</p><p style="margin:0">Статистика использования (Яндекс Метрика): ${CONS&&CONS.an?when(CONS.an):'нет'} ${CONS?`<button class="mini" data-act="antoggle">${CONS.an?'Отозвать':'Разрешить'}</button>`:''}</p></div>
@@ -1913,14 +1913,14 @@ function vLegal(){
  <h2>Связь</h2><p style="margin:0;font-size:15px">Поддержка: [support@…]<br>Персональные данные: [privacy@…]</p></div></div>`}
 let LOPEN='';
 function welcome(){const c=CONS||{};
- return`<div class="welcome"><h1>К врачу — с готовой историей</h1><p class="sub">PetCare хранит ветпаспорт, напоминает о кормлении, обработках и прививках и собирает сводку для ветеринара. Ухаживайте за питомцем вместе с близкими по одному плану.</p>
+ return`<div class="welcome"><h1>К врачу — с готовой историей</h1><p class="sub">Приложение хранит ветпаспорт, напоминает о кормлении, обработках и прививках и собирает сводку для ветеринара. Ухаживайте за питомцем вместе с близкими по одному плану.</p>
  <form id="consf" style="text-align:left;max-width:460px;margin:18px auto 8px;font-size:15px">
  <label style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><input type="checkbox" name="terms" ${c.terms?'checked':''} required style="width:20px;height:20px;flex:none;margin-top:2px"><span>Мне есть 18 лет, я принимаю <button type="button" class="mini" data-legal="terms" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">Пользовательское соглашение</button> и <button type="button" class="mini" data-legal="pay" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">условия тарифов</button></span></label>
  <label style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start"><input type="checkbox" name="pd" ${c.pd?'checked':''} required style="width:20px;height:20px;flex:none;margin-top:2px"><span>Даю <button type="button" class="mini" data-legal="consent" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">согласие на обработку персональных данных</button> в соответствии с <button type="button" class="mini" data-legal="privacy" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">Политикой</button></span></label>
- <label style="display:flex;gap:10px;margin-bottom:6px;align-items:flex-start;color:var(--mut)"><input type="checkbox" name="news" ${c.news?'checked':''} style="width:20px;height:20px;flex:none;margin-top:2px"><span>Хочу получать новости и предложения PetCare (необязательно)</span></label>
- <label style="display:flex;gap:10px;margin-bottom:6px;align-items:flex-start;color:var(--mut)"><input type="checkbox" name="an" ${c.an?'checked':''} style="width:20px;height:20px;flex:none;margin-top:2px"><span>Разрешаю сбор обезличенной статистики использования через Яндекс Метрику, включая запись действий в приложении, чтобы мы улучшали PetCare (необязательно, <button type="button" class="mini" data-legal="privacy" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">подробнее</button>)</span></label></form>
+ <label style="display:flex;gap:10px;margin-bottom:6px;align-items:flex-start;color:var(--mut)"><input type="checkbox" name="news" ${c.news?'checked':''} style="width:20px;height:20px;flex:none;margin-top:2px"><span>Хочу получать новости и предложения (необязательно)</span></label>
+ <label style="display:flex;gap:10px;margin-bottom:6px;align-items:flex-start;color:var(--mut)"><input type="checkbox" name="an" ${c.an?'checked':''} style="width:20px;height:20px;flex:none;margin-top:2px"><span>Разрешаю сбор обезличенной статистики использования через Яндекс Метрику, включая запись действий в приложении, чтобы мы улучшали приложение (необязательно, <button type="button" class="mini" data-legal="privacy" style="padding:0;min-height:0;color:var(--g);text-decoration:underline">подробнее</button>)</span></label></form>
  <button class="btn" data-act="addpet">Добавить питомца</button><button class="btn o" data-act="demo">Посмотреть на примере</button>
- <p class="sub" style="font-size:13px;margin-top:14px">PetCare не ставит диагнозы и не заменяет ветеринара. При угрозе жизни питомца — сразу в круглосуточную клинику.</p></div>`}
+ <p class="sub" style="font-size:13px;margin-top:14px">Приложение не ставит диагнозы и не заменяет ветеринара. При угрозе жизни питомца — сразу в круглосуточную клинику.</p></div>`}
 function needCons(){if(consented())return false;const f=$('#consf');if(!f)return false;const d=new FormData(f);
  if(!d.get('terms')||!d.get('pd')){toast('Отметьте соглашение и согласие на обработку данных');(d.get('terms')?f.pd:f.terms).focus();return true}
  const ts=new Date().toISOString();CONS={terms:ts,pd:ts,news:!!d.get('news'),an:d.get('an')?ts:'',ver:LVER};saveCons();ymLoad();track('consent',(CONS.news?'с рассылкой':'без рассылки')+(CONS.an?', со статистикой':''));return false}
@@ -1980,7 +1980,7 @@ const curPet=()=>petF!=='all'?petF:(petSel||S.pets[0].id);
 
 function paywall(why){
  track('paywall',why||'кнопка тарифа');
- modal('PetCare Плюс',`${why?`<p class="sub" style="margin:0">${why}</p>`:''}
+ modal('Подписка Плюс',`${why?`<p class="sub" style="margin:0">${why}</p>`:''}
  <div class="plans"><label class="plan"><input type="radio" name="plan" value="month">Месяц<b>199 ₽</b>в месяц</label><label class="plan"><input type="radio" name="plan" value="year" checked>Год<b>1 490 ₽</b>124 ₽ в месяц, выгоднее на 38%</label></div>
  <ul style="margin:0 0 14px;padding-left:20px;color:var(--mut);font-size:15px"><li>История к визиту и QR для врача</li><li>Семья до 4 человек</li><li>До 5 питомцев</li><li>ИИ-помощник без ограничений</li></ul>
  <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:12px"><input type="checkbox" name="auto" required style="width:20px;height:20px;flex:none;margin-top:1px"><span>Согласен(на) на автопродление: 199 ₽ в месяц или 1 490 ₽ в год, по выбранному тарифу, до отмены. За день до списания придёт напоминание. Отключить — в «Юридических условиях → Подписка» в любой момент.</span></label>
@@ -2016,7 +2016,7 @@ const A={
  autooff(){S.auto='';save();track('auto_off');render();toast('Автопродление выключено, карта удалена')},
  antoggle(){const on=!CONS.an;CONS.an=on?new Date().toISOString():'';saveCons();if(on){ymLoad();track('analytics_on');render();toast('Спасибо! Статистика включена')}else{toast('Согласие отозвано, статистика выключена');setTimeout(()=>location.reload(),900)}},
  newstoggle(){CONS.news=!CONS.news;saveCons();render();toast(CONS.news?'Подписка на новости включена':'Вы отказались от рассылки')},
- export(){const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),consent:CONS,data:S},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='petcare-moi-dannye.json';document.body.appendChild(a);a.click();a.remove();track('export');toast('Файл с вашими данными скачан')},
+ export(){const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),consent:CONS,data:S},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='moi-dannye.json';document.body.appendChild(a);a.click();a.remove();track('export');toast('Файл с вашими данными скачан')},
  wipe(){modal('Удалить данные и отозвать согласие?',`<p style="margin:0 0 14px">Будут удалены профиль, питомцы, журнал, напоминания и согласия на этом устройстве. Отменить это нельзя. Перед удалением можно скачать копию данных.</p>`,()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(LKEY)}catch(e){}S=null;CONS=null;tab='today';track('wipe');if(ymOn){setTimeout(()=>location.reload(),900)}setTimeout(()=>{render();toast('Данные удалены, согласие отозвано')},0)},'Удалить навсегда')},
  more(){modal('Ещё',`<div class="more">${NAV.filter(([k])=>MORE.includes(k)).map(([k,t,p])=>`<button class="mi" data-tab="${k}">${t}${p&&!plus()?'<span class="tag plus">Плюс</span>':''}</button>`).join('')}<button class="mi" data-act="testp">Сценарий теста</button>${!standalone()&&deferredInstall?'<button class="mi" data-act="install">Установить на телефон</button>':''}</div>`,null)},
  testp(){close();tp.classList.add('on');renderT()},
@@ -2117,7 +2117,7 @@ function renderT(){const{f,c}=stats();
  <div class="tl"><span>Поездка: что ещё нужно</span><span>${c('trip_need')?T.ev.filter(e=>e.n==='trip_need').map(e=>esc(e.meta)).join('; '):'—'}</span></div>
  ${T.qs.length?`<p style="margin:8px 0 0"><b>Свои вопросы:</b><br>${T.qs.map(esc).join('<br>')}</p>`:''}
  <div class="bar" style="margin-top:14px"><button class="btn" id="tcopy">Скопировать результаты</button><button class="btn o" id="treset">Новый респондент</button></div>`;
- $('#tcopy').onclick=()=>{const{f,c}=stats();const txt=['PetCare, юзабилити-тест · '+new Date().toLocaleString('ru-RU'),...TASKS.map(([k,t])=>{const e=f(k);return`${t}: ${e?'да, '+sec(e.ms):'нет'}`}),`Открыл Плюс: ${c('paywall')}; нажал «Оформить»: ${c('pay')}; контакт: ${T.contacts.map(x=>x.c+' ('+x.plan+')').join(', ')||'нет'}`,`Поездка: план — ${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}, консьерж — ${c('concierge')}; что ещё нужно — ${T.ev.filter(e=>e.n==='trip_need').map(e=>e.meta).join('; ')||'—'}`,`Показал врачу (QR/ссылка): ${c('share_vet')}; назначил дела: ${c('assign')}; напомнил: ${c('nudge')}`,`Вопросы ИИ: ${c('ai')}${T.qs.length?' — '+T.qs.join(' | '):''}`].join('\n');
+ $('#tcopy').onclick=()=>{const{f,c}=stats();const txt=['Юзабилити-тест · '+new Date().toLocaleString('ru-RU'),...TASKS.map(([k,t])=>{const e=f(k);return`${t}: ${e?'да, '+sec(e.ms):'нет'}`}),`Открыл Плюс: ${c('paywall')}; нажал «Оформить»: ${c('pay')}; контакт: ${T.contacts.map(x=>x.c+' ('+x.plan+')').join(', ')||'нет'}`,`Поездка: план — ${c('trip_pay')}${c('trip_pay')?' ('+T.ev.filter(e=>e.n==='trip_pay').map(e=>e.meta).join(', ')+')':''}, консьерж — ${c('concierge')}; что ещё нужно — ${T.ev.filter(e=>e.n==='trip_need').map(e=>e.meta).join('; ')||'—'}`,`Показал врачу (QR/ссылка): ${c('share_vet')}; назначил дела: ${c('assign')}; напомнил: ${c('nudge')}`,`Вопросы ИИ: ${c('ai')}${T.qs.length?' — '+T.qs.join(' | '):''}`].join('\n');
   navigator.clipboard.writeText(txt).then(()=>toast('Результаты скопированы'),()=>toast('Не удалось скопировать'))};
  $('#treset').onclick=()=>{T={start:Date.now(),ev:[],contacts:[],qs:[]};saveT();S=null;try{localStorage.removeItem(KEY)}catch(e){}tab='today';petF='all';tp.classList.remove('on');history.replaceState(null,'','#today');render();toast('Сессия начата заново')};
 }
