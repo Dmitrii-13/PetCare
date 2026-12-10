@@ -259,11 +259,13 @@ const saveT=()=>{try{localStorage.setItem(TKEY,JSON.stringify(T))}catch(e){}};
 function track(n,meta){T.ev.push({n,ms:Date.now()-T.start,meta:meta||''});saveT();ymGoal(n,meta);if(tp.classList.contains('on'))renderT()}
 /* ---------- Аналитика: Яндекс Метрика, только с отдельного согласия ---------- */
 const YM=115002869,YM_META=new Set(['pay','trip_pay','onboard','triage','paywall','contact','consent','install']);let ymOn=false,ymTab='';
-function ymLoad(){if(ymOn||DOC||location.hash.startsWith('#v=')||!(CONS&&CONS.an)||location.protocol!=='https:'||/claude/.test(location.hostname))return;ymOn=true;
+/* Проигрыватель Вебвизора открывает страницу во фрейме Метрики и ищет на ней счётчик: там грузим его без согласия, но ничего не отправляем */
+const ymPlayer=(()=>{try{if(window.self===window.top)return false;return[...(location.ancestorOrigins||[]),document.referrer].some(u=>/^https:\/\/([a-z0-9-]+\.)*(metrika\.yandex\.(ru|com|by|kz|uz|com\.tr)|webvisor\.com)(\/|$)/i.test(u))}catch(e){return false}})();
+function ymLoad(){if(ymOn||DOC||location.hash.startsWith('#v=')||!(CONS&&CONS.an||ymPlayer)||location.protocol!=='https:'||/claude/.test(location.hostname))return;ymOn=true;
  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
  ym(YM,'init',{defer:true,clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});ymTab='';ymPage()}
-function ymPage(){if(!ymOn||DOC)return;const t=S?tab:tab==='legal'?'legal':'welcome';if(t===ymTab)return;ymTab=t;ym(YM,'hit',location.origin+location.pathname+'#'+t,{title:'Прототип'})}
-function ymGoal(n,meta){if(!ymOn||DOC)return;ym(YM,'reachGoal',n,YM_META.has(n)&&meta?{v:String(meta)}:undefined)}
+function ymPage(){if(!ymOn||DOC||ymPlayer)return;const t=S?tab:tab==='legal'?'legal':'welcome';if(t===ymTab)return;ymTab=t;ym(YM,'hit',location.origin+location.pathname+'#'+t,{title:'Прототип'})}
+function ymGoal(n,meta){if(!ymOn||DOC||ymPlayer)return;ym(YM,'reachGoal',n,YM_META.has(n)&&meta?{v:String(meta)}:undefined)}
 const P=id=>S.pets.find(p=>p.id===id);
 const mem=id=>(S.members.find(m=>m.id===id)||{name:'—'}).name;
 const helper=()=>S&&(S.members.find(m=>m.id===S.actor)||{}).kind==='helper';
